@@ -4,6 +4,8 @@
 
 ## 先用样例约定结果
 
+先[在线预览一封工业件询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_browser_preview#rfq-preview)。填写或粘贴带字段名的脱敏文字，核对数量冲突和待补资料，复制业务员要审阅的英文补问草稿。内容在页面内处理。
+
 [下载合成样例邮件](export-inquiry-sample.eml)。这封邮件询问 240 件绝缘角件，附有 `rfq-lines.csv`。预期结果是提取正文里的品名和数量，列出图纸或外形、变压器电压等级、安装位置和送货目的地四项缺失信息，并拟好一份英文补问草稿供业务员核对。
 
 2026 年 12 月 5 日，锦囊匣在官方测试工作区通过正式邮件网关投递这封合成询盘。同一封邮件投递两次，网关分别确认接收，随后用 jnbox 回查到一条成功运行。记录包含邮件标识、附件名称和大小、四项缺失条件和英文草案。试做共发出 0 封回复。此例用固定规则读取正文，并核对了附件元数据。
