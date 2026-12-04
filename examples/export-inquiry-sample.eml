@@ -1,0 +1,27 @@
+From: rfq-fixture@example.invalid
+To: Demo Export Desk <export@supplier.example>
+Subject: JNBOX RFQ rehearsal 20261205-01
+Message-ID: <jnbox-rfq-rehearsal-20261205-01@buyer.example>
+Date: Fri, 04 Dec 2026 20:23:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4353254041782297357=="
+
+--===============4353254041782297357==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+We are sourcing 240 pressboard insulation angle pieces. Please let us know wh=
+at information you need to assess the order. The preliminary line item is att=
+ached.
+
+--===============4353254041782297357==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="rfq-lines.csv"
+MIME-Version: 1.0
+
+cGFydCxxdWFudGl0eSxkcmF3aW5nX3JlZmVyZW5jZSx2b2x0YWdlX2NsYXNzLG1vdW50aW5nX3Bv
+c2l0aW9uLGRlc3RpbmF0aW9uClByZXNzYm9hcmQgaW5zdWxhdGlvbiBhbmdsZSBwaWVjZXMsMjQw
+LCwsLAo=
+
+--===============4353254041782297357==--
