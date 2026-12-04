@@ -1,0 +1,22 @@
+{
+  "articleTitle": "周六社区阅读室开放安排（试用样例）",
+  "facts": [
+    {"factId": "f1", "text": "阅读室周六 10:00 开放，16:00 闭馆。"},
+    {"factId": "f2", "text": "当天到场登记，活动无需提前预约。"}
+  ],
+  "comments": [
+    {"commentId": "c1", "text": "几点可以进来？"},
+    {"commentId": "c2", "text": "我想带孩子来，需要预约吗？"},
+    {"commentId": "c3", "text": "能不能帮我查一下上周的报名情况？"},
+    {"commentId": "c4", "text": "谢谢，期待活动！"},
+    {"commentId": "c5", "text": "这次还有停车券吗？"},
+    {"commentId": "c6", "text": "我有一项现场安排要和工作人员确认。"}
+  ],
+  "suggestions": [
+    {"commentId": "c1", "decision": "draft_reply", "factIds": ["f1"], "draft": "您好，阅读室周六上午 10 点开放。", "reason": "时间已在活动通知中明确。"},
+    {"commentId": "c2", "decision": "draft_reply", "factIds": ["f2"], "draft": "您好，活动无需预约，当天到场登记即可。", "reason": "活动通知有登记方式。"},
+    {"commentId": "c3", "decision": "human_review", "factIds": [], "draft": "", "reason": "涉及个人报名记录，由工作人员核实。"},
+    {"commentId": "c4", "decision": "no_reply", "factIds": [], "draft": "", "reason": "一般致谢留言。"},
+    {"commentId": "c5", "decision": "draft_reply", "factIds": [], "draft": "您好，这次有停车券。", "reason": "这条建议特意保留了缺乏依据的承诺，用来验证人工转交。"}
+  ]
+}
