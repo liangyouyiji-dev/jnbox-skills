@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-05T09:00:00+08:00",
+  "timeZone": "Asia/Shanghai",
+  "pages": [
+    {"value": [
+      {"id": "sample-overdue", "subject": "供应商报价待确认", "webLink": "https://outlook.office.com/mail/deeplink/read/sample-overdue", "flag": {"flagStatus": "flagged", "dueDateTime": {"dateTime": "2026-12-04T15:00:00.0000000", "timeZone": "UTC"}}},
+      {"id": "sample-today", "subject": "准备寄样地址", "webLink": "https://outlook.office.com/mail/deeplink/read/sample-today", "flag": {"flagStatus": "flagged", "dueDateTime": {"dateTime": "2026-12-04T16:00:00.0000000", "timeZone": "UTC"}}},
+      {"id": "sample-complete", "subject": "周四订单已确认", "flag": {"flagStatus": "complete"}},
+      {"id": "sample-unflagged", "subject": "活动公告", "flag": {"flagStatus": "notFlagged"}}
+    ]},
+    {"value": [
+      {"id": "sample-today", "subject": "准备寄样地址", "webLink": "https://outlook.office.com/mail/deeplink/read/sample-today", "flag": {"flagStatus": "flagged", "dueDateTime": {"dateTime": "2026-12-04T16:00:00.0000000", "timeZone": "UTC"}}},
+      {"id": "sample-upcoming", "subject": "下周面谈安排", "webLink": "https://outlook.live.com/mail/0/deeplink/read/sample-upcoming", "flag": {"flagStatus": "flagged", "dueDateTime": {"dateTime": "2026-12-07T10:00:00.000", "timeZone": "China Standard Time"}}},
+      {"id": "sample-without-date", "subject": "补充图纸", "flag": {"flagStatus": "flagged", "dueDateTime": null}},
+      {"id": "sample-invalid-date", "subject": "待核对交期", "webLink": "https://example.invalid/mail/sample-invalid-date", "flag": {"flagStatus": "flagged", "dueDateTime": {"dateTime": "2026-12-05T13:00:00", "timeZone": "UNKNOWN"}}},
+      {"id": "sample-missing-flag", "subject": "早会纪要"}
+    ]}
+  ]
+}
