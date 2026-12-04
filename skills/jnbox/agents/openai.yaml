@@ -1,0 +1,4 @@
+interface:
+  display_name: "jnbox"
+  short_description: "准确操作连接器、Flow 与 Solution 全生命周期"
+  default_prompt: "Use $jnbox to inspect the current command contract and complete this connector-platform task safely."
