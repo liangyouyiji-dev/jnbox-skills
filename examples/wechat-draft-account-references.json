@@ -1,0 +1,21 @@
+{
+  "protocolVersion": "v2",
+  "references": [
+    {
+      "selectionId": "draft-create",
+      "kind": "action",
+      "providerTenantId": "tn_official0000",
+      "connectorId": "conn_rpsK7EyqcCVuuWdQmipW81",
+      "resourceId": "act_bCG4xo0WNfFgeGiJ8ojwwQ",
+      "version": "v1"
+    },
+    {
+      "selectionId": "draft-read",
+      "kind": "action",
+      "providerTenantId": "tn_official0000",
+      "connectorId": "conn_rpsK7EyqcCVuuWdQmipW81",
+      "resourceId": "act_DtxJgYKRwJpR1oYhS8uQUQ",
+      "version": "v1"
+    }
+  ]
+}

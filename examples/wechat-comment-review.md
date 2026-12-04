@@ -34,3 +34,30 @@
 > 请先核对本次试做的目标公众号和稿件。用 jnbox 回查已经获准查看的草稿和发表状态，再按已确认的活动资料整理这批留言。输出一份交付记录，列出草稿回执、已回查到的发表链接、待审回复和转人工事项。结果缺失写待核实，生成记录后等我确认。
 
 [预览一篇样稿](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=operator_handoff#draft-preview) · [预约协助试做一篇](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=agent_skill&utm_campaign=operator_handoff)
+
+## 两个公众号怎样核对目标账号
+
+同一团队同时做品牌稿和教学稿时，先让 Agent 用 jnbox 把两篇稿件分别对应到指定公众号的授权账号。编辑在工作台核对账号、稿件与草稿回执，确认后再决定是否发表。
+
+| 稿件 | 试做目标 | 编辑核对 |
+| --- | --- | --- |
+| 本月活动回顾 | 品牌服务号 | 确认工作区与授权账号。用新的草稿回查标题和封面。 |
+| 本周课程导读 | 教学订阅号 | 使用该号的授权账号。账号缺失或不可见时，把稿件留在待确认清单。 |
+
+> 请在这个工作区分别核对「品牌服务号」和「教学订阅号」。先列出两个目标的授权状态，从目录确认草稿创建和回查动作，并把两项动作都绑定到我确认的同一个账号。任一账号缺失或不可见时先列出待确认事项。等我确认后，只为我选定的一篇稿创建草稿，按同一账号回查标题和封面，把结果交给我。
+
+实际试做可以先从一篇公开稿或合成稿开始。账号由公众号管理员授权。编辑确认的是这一次创建草稿的目标，发表仍需另行确认。
+
+### Agent 核对动作和绑定
+
+在选定工作区，先用 `jnbox catalog search` 找到草稿创建和回查，再将这次查询选中的固定版本引用保存为计划。[草稿引用样例](wechat-draft-account-references.json)里的两个 `selectionId` 分别为 `draft-create` 和 `draft-read`。从该工作区的 `jnbox auth list` 获取账号，由编辑根据公众号确认目标。用编辑确认的工作区和账号填写下方变量。
+
+```sh
+jnbox auth prepare --workspace-id "$workspace_id" \
+  --file wechat-draft-account-references.json --include-contracts \
+  --account "draft-create=$account_id" --account "draft-read=$account_id"
+```
+
+两项都返回 `READY` 时，再核对返回的两个 `endpoint.accountId` 都是本次确认的账号。账号不可用、不可见或任一结果缺失时，保留预检状态并等编辑确认。正式目录已验证两项草稿动作。本次只读验收中，指定的候选账号不可见，两项均被拦下，创建草稿数为 0。
+
+[打开公众号草稿预览](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=two_wechat_accounts#draft-preview) · [预约协助试做](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=agent_skill&utm_campaign=two_wechat_accounts)
