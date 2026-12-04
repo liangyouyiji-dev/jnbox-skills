@@ -4,6 +4,8 @@
 
 [免注册预览公众号草稿](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=jnbox_skills#draft-preview) · [CLI 安装及签名校验](https://liangyouyiji.com/help/jnbox-install)
 
+[查看公众号留言待审清单样例](examples/wechat-comment-review.md)
+
 ## 安装技能
 
 在支持从 GitHub 导入 Agent Skills 的客户端中导入：
