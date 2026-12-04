@@ -42,6 +42,19 @@ claude plugin install jnbox@liangyouyiji-jnbox --scope project
 
 重新打开 Claude Code 会话后，把一篇稿件和目标公众号交给 Agent。可以先[免注册预览草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=claude_code&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。真实调用需要在同一运行环境安装 jnbox，并由公众号管理员授权。
 
+### WorkBuddy Code CLI（CodeBuddy）
+
+在项目根目录执行以下命令，将锦囊匣技能安装到当前项目。
+
+```bash
+codebuddy plugin marketplace add liangyouyiji-dev/jnbox-skills
+codebuddy plugin install jnbox@liangyouyiji-jnbox --scope project
+```
+
+用 `codebuddy plugin list --json` 核对 `jnbox@liangyouyiji-jnbox` 的 `scope` 为 `project`、`enabled` 为 `true`。重新打开会话后，可把一份示例稿和任务交给 Agent。已用 CodeBuddy 2.189.0 验证从此仓库安装，进行业务调用前请在同一环境[安装 jnbox](https://liangyouyiji.com/help/jnbox-install)并登录锦囊匣。
+
+[免注册预览样稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codebuddy&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview) · [准备管理员扫码授权](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codebuddy&utm_medium=agent_plugin&utm_campaign=wechat_draft#first-draft)
+
 ### OpenClaw
 
 在 OpenClaw Agent 的工作区执行以下命令。它将技能安装到该工作区的 `skills/jnbox`。
