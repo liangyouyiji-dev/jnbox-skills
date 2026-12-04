@@ -17,4 +17,4 @@
 
 > 请根据我提供的已核对活动资料整理这批脱敏留言。每条拟回复列出支持它的资料编号。需要专人核实或资料缺失的留言转人工。请保留原留言，生成编辑待审清单，等我核对拟回复和依据。
 
-[看公众号发稿和留言的实测案例](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=comment_review) · [预约用自己的一篇稿件试做](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=agent_skill&utm_campaign=comment_review)
+[查看官网留言待审样例](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=comment_review#comment-review) · [预约用一批脱敏留言试做](https://liangyouyiji.com/contact?service=wechat-comment-review&utm_source=github&utm_medium=agent_skill&utm_campaign=comment_review)
