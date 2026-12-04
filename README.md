@@ -46,6 +46,16 @@ openclaw skills info jnbox
 
 已用 OpenClaw 2026.3.2 验证安装和识别。先用[样稿预览](https://liangyouyiji.com/cases/wechat-official-account?utm_source=openclaw&utm_medium=agent_skill&utm_campaign=wechat_draft#draft-preview)核对草稿效果。试做真实稿件时，在同一个 Agent 运行环境安装 `jnbox`，登录自己的锦囊匣工作区，由公众号管理员授权。Agent 准备并回读草稿，运营人员在公众号后台核对。
 
+### NextClaw
+
+在已添加到 NextClaw 的项目目录中运行以下命令，把技能放入该项目的 `.agents/skills/jnbox`。
+
+```bash
+npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox --agent universal -y --copy
+```
+
+在同一项目中选择 `jnbox`，把稿件和目标公众号交给 Agent。已验证 NextClaw 0.59.11 的项目技能加载。可以先[免注册预览草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=nextclaw&utm_medium=agent_skill&utm_campaign=wechat_draft#draft-preview)。真实调用需要在 NextClaw 运行环境安装 `jnbox` 并完成公众号授权。
+
 ## 版本来源
 
 [`skills/jnbox`](skills/jnbox) 中的文件由 [签名发行 jnbox v7.0.5](https://github.com/liangyouyiji-dev/jnbox/releases/tag/v7.0.5) 的 `install-skill` 命令导出。启用后可用 `jnbox version` 核对本机 CLI 版本。
