@@ -7,7 +7,7 @@
 | [免注册预览一篇公众号草稿](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#draft-preview) | 先改示例稿并复制任务。公众号管理员授权后，Agent 可建草稿并查回标题和封面。 |
 | [查看六条公众号留言的待审结果](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#comment-review) | 查看原留言、拟回复和资料依据，选择一批脱敏留言预约试做。 |
 | [试做一封外贸询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#inquiry-trial) | 用合成邮件核对数量、待确认交期和英文回复草稿，再决定是否试接邮箱。 |
-| [核对两路销售线索怎样合并入账](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#verified-multichannel-ledger) | 用表单和广告两个合成来源核对去重和回读。 |
+| [核对两路销售线索怎样合并入账](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#verified-multichannel-ledger) · [用 CSV 试做入库](examples/sales-lead-solution-rehearsal.md) | 用表单和广告两个合成来源核对去重和回读。 |
 
 [注册后用合成稿试跑并核对 points](examples/wechat-draft-rehearsal.md) · [查看公众号留言待审清单样例](examples/wechat-comment-review.md) · [用一封询盘邮件试做](examples/export-inquiry-mail-rehearsal.md) · [Outlook 待办合成样例](examples/outlook-followup-rehearsal.md) · [CLI 安装及签名校验](https://liangyouyiji.com/help/jnbox-install)
 

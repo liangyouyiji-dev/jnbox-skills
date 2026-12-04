@@ -1,0 +1,6 @@
+source,account_id,lead_id,email,phone,note
+demo,001,00001,lead-one@example.invalid,,"首次咨询，需确认规格"
+DEMO,001,00001,lead-one@example.invalid,,同一线索重复导出
+demo,001,00002,,+8610000000000,合成号码
+demo,001,00003,,,缺联系方式
+demo,001,,lead-four@example.invalid,,缺原始线索ID
