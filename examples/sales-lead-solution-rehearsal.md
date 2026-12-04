@@ -14,6 +14,10 @@ python3 examples/sales_lead_preview.py examples/sales-lead-first.csv
 
 锦囊匣市场的「销售线索入库与跟进」1.0.0 已发布。官方安装验收用合成数据核对过首次预览零写入、确认后新增 2 条、同批重放新增 0 条，以及下一批保留历史记录的负责人和跟进状态。复核时用同一份样例预览已入库的测试台账，识别出 2 条台账已有。
 
+## 给 HubSpot 准备联系人导入文件
+
+用[浏览器预览和导出](https://liangyouyiji.com/product/workbench?utm_source=github&utm_medium=owned_repository&utm_campaign=hubspot_csv_handoff#hubspot-import)核对获准处理的线索。页面会合并重复邮箱，保留冲突行供人工核对。下载文件后，在 HubSpot 高级导入选择「联系人」和「仅创建新联系人」，把 Email 映射到同名属性。页面在浏览器内处理 CSV，导入由有权限的操作人在 HubSpot 完成。 [HubSpot 导入说明](https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object)
+
 ## 在自己的工作区试做
 
 1. [注册并打开销售线索方案](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_sxJyhJlzlruj235lpyKVSi&utm_source=github&utm_medium=owned_repository&utm_campaign=sales_lead_solution_trial)，安装后绑定或新建一张专用台账。
