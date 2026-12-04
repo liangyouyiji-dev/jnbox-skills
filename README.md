@@ -9,7 +9,7 @@
 | [试做一封外贸询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#inquiry-trial) | 用合成邮件核对数量、待确认交期和英文回复草稿，再决定是否试接邮箱。 |
 | [核对两路销售线索怎样合并入账](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#verified-multichannel-ledger) | 用表单和广告两个合成来源核对去重和回读。 |
 
-[查看公众号留言待审清单样例](examples/wechat-comment-review.md) · [CLI 安装及签名校验](https://liangyouyiji.com/help/jnbox-install)
+[注册后用合成稿试跑并核对 points](examples/wechat-draft-rehearsal.md) · [查看公众号留言待审清单样例](examples/wechat-comment-review.md) · [CLI 安装及签名校验](https://liangyouyiji.com/help/jnbox-install)
 
 ## 安装技能
 
