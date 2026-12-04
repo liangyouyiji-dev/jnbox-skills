@@ -15,3 +15,17 @@
 3. 转发样例后，让 Agent 查回运行记录。由业务员核对邮件来源、附件名称、缺项和回复草案，再决定如何回复。
 
 [预约试做一封](https://liangyouyiji.com/contact?service=export-inquiry) · [查看邮件入站说明](https://liangyouyiji.com/help/email-attachment-automation#inquiry-trial)
+
+## 建站服务商怎样验收询盘交接
+
+独立站已经把询盘发到销售邮箱时，用一封合成询盘跑通交接。让 Agent 通过 jnbox 读取这封邮件，并把待确认的信息留在同一条工作台运行记录里。建站团队和业务员可以一起核对三项结果。
+
+| 验收项 | 锦囊匣官方测试工作区的样例结果 |
+| --- | --- |
+| 询盘进来后能查到什么 | 回查来源邮件、询价数量 240 件，以及附件名称 `rfq-lines.csv` 和大小 119 字节。 |
+| 重复来信会不会重复安排 | 网关收到两次具有同一 Message-ID、内容完全相同的合成邮件。工作台回查到一条成功运行。 |
+| 业务员拿到什么 | 四项待补资料和一封英文补问草稿。销售核对后决定怎样回复，本次试做发出 0 封邮件。 |
+
+[下载样例验收结果 JSON](export-inquiry-acceptance-result.json)并对照[合成原邮件](export-inquiry-sample.eml)。本次结果覆盖附件名称和大小。若项目还需要读取附件正文，试做时应拿一份获准使用的文件另行验收。对同一询盘换过 Message-ID 的转发，按项目实际发信方式另试。
+
+[和建站交付团队试做一封询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=owned_repository&utm_campaign=agency_rfq_handoff)

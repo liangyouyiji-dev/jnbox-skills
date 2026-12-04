@@ -1,0 +1,40 @@
+{
+  "testedAt": "2026-12-05T04:28:07+08:00",
+  "scope": "锦囊匣官方测试工作区和合成邮件，固定规则试做",
+  "publicSample": {
+    "file": "export-inquiry-sample.eml",
+    "sha256": "4c94577171cd0bc6463092007b4cc077730f3ccff0ef549f0482b94580f4ea50"
+  },
+  "mailGateway": {
+    "acceptedMailCount": 2,
+    "identicalMessageBytes": true,
+    "sameMessageId": true
+  },
+  "workbench": {
+    "successfulRunCount": 1,
+    "sameRunAsFirstDelivery": true
+  },
+  "review": {
+    "part": "pressboard insulation angle pieces",
+    "quantity": 240,
+    "reviewStatus": "NEEDS_DETAILS",
+    "attachments": [
+      {
+        "name": "rfq-lines.csv",
+        "size": 119
+      }
+    ],
+    "fieldsToConfirm": [
+      "a drawing or outline",
+      "the transformer voltage class",
+      "the intended installation position",
+      "the shipping destination"
+    ],
+    "suggestedDraft": "Thank you for your inquiry about 240 pressboard insulation angle pieces. Could you please share a drawing or outline, the transformer voltage class, the intended installation position, the shipping destination? We will review the details before confirming a quote or lead time.",
+    "repliesSent": 0
+  },
+  "verificationLimits": {
+    "attachment": "在运行记录回查附件名称及大小，未核对已签发附件下载正文。",
+    "deduplication": "同一封合成邮件具有相同 Message-ID 和内容。"
+  }
+}
