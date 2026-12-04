@@ -4,6 +4,8 @@
 
 ## 用合成样例先核对
 
+先[在浏览器预览 CSV](https://liangyouyiji.com/product/workbench?utm_source=github&utm_medium=owned_repository&utm_campaign=sales_lead_csv_preview#lead-csv-preview)。可使用预填的合成样例，也可粘贴最多 50 行自己的脱敏数据。页面会标出文件内重复、缺字段和待核对台账的行，CSV 内容在当前页面处理。
+
 在仓库根目录运行下面的命令。脚本在本地读取样例并返回计数和行号。预期 5 行中有 2 行可新增、1 行文件内重复、2 行缺字段。你也可以直接下载 [样例 CSV](sales-lead-first.csv) 和 [预览脚本](sales_lead_preview.py)。
 
 ```sh
