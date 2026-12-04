@@ -24,6 +24,17 @@ npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox
 
 支持 WorkBuddy 本地导入的 ZIP 和步骤见 [WorkBuddy 公众号草稿指南](https://liangyouyiji.com/help/workbuddy-wechat)。
 
+### OpenClaw
+
+在 OpenClaw Agent 的工作区执行以下命令。它将技能安装到该工作区的 `skills/jnbox`。
+
+```bash
+npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox --agent openclaw -y --copy
+openclaw skills info jnbox
+```
+
+已用 OpenClaw 2026.3.2 验证安装和识别。先用[样稿预览](https://liangyouyiji.com/cases/wechat-official-account?utm_source=openclaw&utm_medium=agent_skill&utm_campaign=wechat_draft#draft-preview)核对草稿效果。试做真实稿件时，在同一个 Agent 运行环境安装 `jnbox`，登录自己的锦囊匣工作区，由公众号管理员授权。Agent 准备并回读草稿，运营人员在公众号后台核对。
+
 ## 版本来源
 
 [`skills/jnbox`](skills/jnbox) 中的文件由 [签名发行 jnbox v7.0.5](https://github.com/liangyouyiji-dev/jnbox/releases/tag/v7.0.5) 的 `install-skill` 命令导出。启用后可用 `jnbox version` 核对本机 CLI 版本。
