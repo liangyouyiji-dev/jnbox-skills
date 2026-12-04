@@ -31,6 +31,18 @@ npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox
 
 支持 WorkBuddy 本地导入的 ZIP 和步骤见 [WorkBuddy 公众号草稿指南](https://liangyouyiji.com/help/workbuddy-wechat)。
 
+### Codex CLI
+
+如果已用 `jnbox install-skill` 安装并启用锦囊匣技能，可以直接使用。也可以通过 Codex 的插件安装命令从本仓库安装：
+
+```bash
+codex plugin marketplace add liangyouyiji-dev/jnbox-skills
+codex plugin add jnbox@liangyouyiji-jnbox
+codex plugin list --marketplace liangyouyiji-jnbox
+```
+
+已用 Codex CLI 0.164.0 验证安装，并在新会话可用的技能列表中核对到锦囊匣技能。安装后[预览一篇公众号草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codex&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。在新会话中把任务交给 Codex。实际试做需要在同一环境[安装 jnbox 并登录锦囊匣](https://liangyouyiji.com/help/jnbox-install)，再由公众号管理员完成授权。Agent 写好草稿并回查结果，运营人员在工作台核对。
+
 ### Claude Code
 
 运行以下命令，把技能安装到当前项目。
