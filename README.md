@@ -24,6 +24,17 @@ npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox
 
 支持 WorkBuddy 本地导入的 ZIP 和步骤见 [WorkBuddy 公众号草稿指南](https://liangyouyiji.com/help/workbuddy-wechat)。
 
+### Claude Code
+
+运行以下命令，把技能安装到当前项目。
+
+```bash
+claude plugin marketplace add liangyouyiji-dev/jnbox-skills
+claude plugin install jnbox@liangyouyiji-jnbox --scope project
+```
+
+重新打开 Claude Code 会话后，把一篇稿件和目标公众号交给 Agent。可以先[免注册预览草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=claude_code&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。真实调用需要在同一运行环境安装 jnbox，并由公众号管理员授权。
+
 ### OpenClaw
 
 在 OpenClaw Agent 的工作区执行以下命令。它将技能安装到该工作区的 `skills/jnbox`。

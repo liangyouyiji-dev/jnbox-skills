@@ -1,0 +1,14 @@
+{
+  "name": "liangyouyiji-jnbox",
+  "description": "锦囊匣 Agent 技能。把公众号稿件、邮件和线索工作交给 Agent，通过 jnbox 执行后在工作台核对结果。",
+  "owner": {
+    "name": "锦囊匣"
+  },
+  "plugins": [
+    {
+      "name": "jnbox",
+      "source": "./",
+      "description": "让 Claude Code 通过 jnbox 准备公众号草稿、汇总邮件和销售线索，在工作台核对结果。"
+    }
+  ]
+}

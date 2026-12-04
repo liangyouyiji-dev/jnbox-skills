@@ -1,0 +1,10 @@
+{
+  "name": "jnbox",
+  "version": "7.0.5",
+  "description": "让 Claude Code 通过 jnbox 准备公众号草稿、汇总邮件和销售线索，在工作台核对结果。",
+  "author": {
+    "name": "锦囊匣"
+  },
+  "homepage": "https://liangyouyiji.com/cases/wechat-official-account?utm_source=claude_code&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview",
+  "repository": "https://github.com/liangyouyiji-dev/jnbox-skills"
+}
