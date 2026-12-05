@@ -1,0 +1,66 @@
+{
+  "catalogVersion": "illustrative-2026-12-05",
+  "outgoingMessages": 0,
+  "sourceMessageId": "rfq-demo-1042@example.invalid",
+  "erpWrites": 0,
+  "lines": [
+    {
+      "quantity": "12",
+      "catalogCandidates": [
+        "DX-220-R"
+      ],
+      "sourceRow": 2,
+      "requestedPart": "DX-220-R",
+      "issues": [],
+      "status": "MATCHED"
+    },
+    {
+      "quantity": "6",
+      "catalogCandidates": [
+        "BX-100"
+      ],
+      "sourceRow": 3,
+      "requestedPart": "  BX-ALT  ",
+      "issues": [],
+      "status": "MATCHED"
+    },
+    {
+      "quantity": "10",
+      "catalogCandidates": [
+        "PS-014-A",
+        "PS-014-B"
+      ],
+      "sourceRow": 4,
+      "requestedPart": "PS-LEGACY",
+      "issues": [
+        "part_ambiguous"
+      ],
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "quantity": "8",
+      "catalogCandidates": [],
+      "sourceRow": 5,
+      "requestedPart": "DX220R",
+      "issues": [
+        "part_not_found"
+      ],
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "quantity": "TBD",
+      "catalogCandidates": [
+        "DX-220-R"
+      ],
+      "sourceRow": 6,
+      "requestedPart": "DX-220-R",
+      "issues": [
+        "quantity_needs_review"
+      ],
+      "status": "NEEDS_REVIEW"
+    }
+  ],
+  "needsReviewCount": 3,
+  "rfqReference": "RFQ-DEMO-1042",
+  "status": "NEEDS_REVIEW"
+}

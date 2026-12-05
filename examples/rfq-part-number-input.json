@@ -1,0 +1,20 @@
+{
+  "rfq": {
+    "rfqReference": "RFQ-DEMO-1042",
+    "sourceMessageId": "rfq-demo-1042@example.invalid",
+    "catalogVersion": "illustrative-2026-12-05",
+    "lines": [
+      {"sourceRow": 2, "requestedPart": "DX-220-R", "quantity": "12"},
+      {"sourceRow": 3, "requestedPart": "  BX-ALT  ", "quantity": "6"},
+      {"sourceRow": 4, "requestedPart": "PS-LEGACY", "quantity": "10"},
+      {"sourceRow": 5, "requestedPart": "DX220R", "quantity": "8"},
+      {"sourceRow": 6, "requestedPart": "DX-220-R", "quantity": "TBD"}
+    ]
+  },
+  "catalog": [
+    {"partNumber": "DX-220-R", "aliases": []},
+    {"partNumber": "BX-100", "aliases": ["BX-ALT"]},
+    {"partNumber": "PS-014-A", "aliases": ["PS-LEGACY"]},
+    {"partNumber": "PS-014-B", "aliases": ["PS-LEGACY"]}
+  ]
+}
