@@ -41,6 +41,18 @@
 
 [预览一篇样稿](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=operator_handoff#draft-preview) · [预约协助试做一篇](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=agent_skill&utm_campaign=operator_handoff)
 
+### 四到五人的团队怎么开始试做
+
+让 Agent 通过 jnbox 整理一批脱敏留言，编辑在工作台核对拟回复及其原文依据，运营负责人复核转人工事项。试做时请按这次交接核对三项结果。
+
+1. 管理员确认工作区和参与人员，编辑交给 Agent 一批脱敏留言和已确认的资料。
+2. 编辑核对回复草案及资料依据，复核人检查需要转人工的事项和对应运行记录。
+3. 项目负责人根据同一份清单确认交接结果。需要回复时，再由获准操作的人员确认。
+
+可以先用 3 个成员名额跑一遍，管理员也占 1 个名额。新用户验证邮箱并创建组织后，符合条件时一次性领取 5,000 points，有效期为 90 天。需要给第 4 或第 5 位同事开通独立工作台账号时，可选基础版，每月 ¥49，每期 10,000 points，每个租户、每个工作区最多 5 名成员（含管理员）。已有组织的管理员可在工作台打开「额度管理」查看套餐。
+
+[注册后试做留言待审](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_dnDcRNuE0IwxeBtBdpvUKR) · [查看最新套餐和价格](https://liangyouyiji.com/pricing?utm_source=github&utm_medium=agent_skill&utm_campaign=wechat_team_trial)
+
 ## 两个公众号怎样核对目标账号
 
 同一团队同时做品牌稿和教学稿时，先让 Agent 用 jnbox 把两篇稿件分别对应到指定公众号的授权账号。编辑在工作台核对账号、稿件与草稿回执，确认后再决定是否发表。
