@@ -1,0 +1,166 @@
+{
+  "messages": [
+    {
+      "messageId": "sample-1@example.invalid",
+      "subject": "示例省样例甲学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "办学经验交流.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "办学经验交流",
+        "unit": "样例甲学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例甲学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-2@example.invalid",
+      "subject": "示例省样例乙学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "课程建设交流.pdf",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "课程建设交流",
+        "unit": "样例乙学校",
+        "summary": "",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例乙学校",
+          "role": "",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-3@example.invalid",
+      "subject": "示例省样例丙学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "教师培养初稿.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "教师培养初稿",
+        "unit": "样例丙学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例丙学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-4@example.invalid",
+      "subject": "示例省样例丙学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "教师培养修订稿.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "教师培养修订稿",
+        "unit": "样例丙学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例丙学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-1@example.invalid",
+      "subject": "示例省样例甲学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "办学经验交流.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "办学经验交流",
+        "unit": "样例甲学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例甲学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-5@example.invalid",
+      "subject": "示例省样例丁学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "课程探索.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "课程探索",
+        "unit": "样例丁学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例丁学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    },
+    {
+      "messageId": "sample-5@example.invalid",
+      "subject": "示例省样例丁学校会议交流发言材料（示例）",
+      "attachments": [
+        {
+          "name": "课程探索.docx",
+          "size": 1024
+        }
+      ],
+      "submission": {
+        "title": "同邮件 ID 的另一份内容",
+        "unit": "样例丁学校",
+        "summary": "样例摘要",
+        "unitProfile": "样例学校简介",
+        "contact": {
+          "name": "合成联系人",
+          "unit": "样例丁学校",
+          "role": "示例岗位",
+          "phone": "示例电话",
+          "email": "editor@example.invalid"
+        }
+      }
+    }
+  ],
+  "subjectSuffix": "会议交流发言材料（示例）"
+}

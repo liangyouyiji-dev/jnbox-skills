@@ -1,0 +1,171 @@
+{
+  "weekEnding": "2026-12-07",
+  "before": [
+    {
+      "id": "DEAL-01",
+      "stage": "qualified",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 120000
+    },
+    {
+      "id": "DEAL-02",
+      "stage": "proposal",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 180000
+    },
+    {
+      "id": "DEAL-03",
+      "stage": "qualified",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 80000
+    },
+    {
+      "id": "DEAL-06",
+      "stage": "new",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 23000
+    },
+    {
+      "id": "DEAL-08",
+      "stage": "proposal",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 70000
+    }
+  ],
+  "after": [
+    {
+      "id": "DEAL-01",
+      "stage": "proposal",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 120000
+    },
+    {
+      "id": "DEAL-02",
+      "stage": "won",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 180000
+    },
+    {
+      "id": "DEAL-03",
+      "stage": "lost",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 80000
+    },
+    {
+      "id": "DEAL-04",
+      "stage": "new",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 60000
+    },
+    {
+      "id": "DEAL-05",
+      "stage": "new",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-03",
+      "lastActivityAt": ""
+    },
+    {
+      "id": "DEAL-06",
+      "stage": "new",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 23000
+    },
+    {
+      "id": "DEAL-06",
+      "stage": "new",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 32000
+    },
+    {
+      "id": "DEAL-07",
+      "stage": "qualified",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "EUR",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-26T11:00:00Z",
+      "amountPence": 99000
+    },
+    {
+      "id": "DEAL-01",
+      "stage": "qualified",
+      "updatedAt": "2026-11-29T18:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-11-29T18:00:00Z",
+      "amountPence": 120000
+    },
+    {
+      "id": "DEAL-02",
+      "stage": "won",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "currency": "GBP",
+      "owner": "Sample team",
+      "nextStep": "Confirm scope",
+      "expectedClose": "2026-12-15",
+      "lastActivityAt": "2026-12-04T16:00:00Z",
+      "amountPence": 180000
+    }
+  ]
+}

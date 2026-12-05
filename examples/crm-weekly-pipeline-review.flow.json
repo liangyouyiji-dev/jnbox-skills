@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "v1",
+  "kind": "Flow",
+  "mode": "draft",
+  "metadata": {
+    "name": "销售商机周报合成对账 20261205",
+    "description": "从两次样例快照计算 GBP 销售周报并标注待核对商机。"
+  },
+  "spec": {
+    "timeZone": "Europe/London",
+    "graph": {
+      "nodes": [
+        {
+          "id": "node_input",
+          "type": "start",
+          "name": "读取周初和周末快照",
+          "endpoint": {
+            "kind": "sync"
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "weekEnding": {
+                "type": "string"
+              },
+              "before": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    },
+                    "expectedClose": {
+                      "type": "string"
+                    },
+                    "lastActivityAt": {
+                      "type": "string"
+                    },
+                    "amountPence": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "updatedAt",
+                    "stage",
+                    "currency",
+                    "owner",
+                    "nextStep",
+                    "expectedClose",
+                    "lastActivityAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "after": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    },
+                    "expectedClose": {
+                      "type": "string"
+                    },
+                    "lastActivityAt": {
+                      "type": "string"
+                    },
+                    "amountPence": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "updatedAt",
+                    "stage",
+                    "currency",
+                    "owner",
+                    "nextStep",
+                    "expectedClose",
+                    "lastActivityAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "weekEnding",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "node_calculate",
+          "type": "call",
+          "name": "核对商机与计算金额",
+          "endpoint": {
+            "actionId": "act_e4be1f4074fe11f18a5a63dc241e2b7d",
+            "connectorId": "conn_CeoRGkPjzwyj7bUNb6t2hQ",
+            "kind": "action",
+            "tenantId": "tn_official0000",
+            "version": "v1"
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "weekEnding": {
+                "type": "string"
+              },
+              "before": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    },
+                    "expectedClose": {
+                      "type": "string"
+                    },
+                    "lastActivityAt": {
+                      "type": "string"
+                    },
+                    "amountPence": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "updatedAt",
+                    "stage",
+                    "currency",
+                    "owner",
+                    "nextStep",
+                    "expectedClose",
+                    "lastActivityAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "after": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    },
+                    "expectedClose": {
+                      "type": "string"
+                    },
+                    "lastActivityAt": {
+                      "type": "string"
+                    },
+                    "amountPence": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "updatedAt",
+                    "stage",
+                    "currency",
+                    "owner",
+                    "nextStep",
+                    "expectedClose",
+                    "lastActivityAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "weekEnding",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "window": {
+                "type": "object",
+                "properties": {
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "startInclusiveUtc": {
+                    "type": "string"
+                  },
+                  "endExclusiveUtc": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "timezone",
+                  "startInclusiveUtc",
+                  "endExclusiveUtc"
+                ],
+                "additionalProperties": false
+              },
+              "currentOpenDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "currentOpenGbp": {
+                "type": "object",
+                "properties": {
+                  "pence": {
+                    "type": "integer"
+                  },
+                  "excludedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "pence",
+                  "excludedDealIds"
+                ],
+                "additionalProperties": false
+              },
+              "newSnapshotDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knownWonDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knownWonGbp": {
+                "type": "object",
+                "properties": {
+                  "pence": {
+                    "type": "integer"
+                  },
+                  "excludedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "pence",
+                  "excludedDealIds"
+                ],
+                "additionalProperties": false
+              },
+              "knownLostDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stageChanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fromStage": {
+                      "type": "string"
+                    },
+                    "toStage": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "fromStage",
+                    "toStage"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "riskChecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reasons"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "requiresReconciliation": {
+                "type": "object",
+                "properties": {
+                  "conflictingOrUnmappedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "absentFromEndSnapshot": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "conflictingOrUnmappedDealIds",
+                  "absentFromEndSnapshot"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "window",
+              "currentOpenDealIds",
+              "currentOpenGbp",
+              "newSnapshotDealIds",
+              "knownWonDealIds",
+              "knownWonGbp",
+              "knownLostDealIds",
+              "stageChanges",
+              "riskChecks",
+              "requiresReconciliation"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "code": "from collections import defaultdict\nfrom datetime import date, datetime, time, timedelta, timezone\nfrom zoneinfo import ZoneInfo\n\n\nOPEN = {'new', 'qualified', 'proposal'}\nTERMINAL = {'won', 'lost'}\nSTAGES = OPEN | TERMINAL\nLONDON = ZoneInfo('Europe/London')\n\n\ndef timestamp(value):\n    moment = datetime.fromisoformat(value.replace('Z', '+00:00'))\n    if moment.tzinfo is None:\n        raise ValueError('Use explicit offsets in timestamps')\n    return moment\n\n\ndef snapshot(rows, boundary):\n    grouped = defaultdict(list)\n    for row in rows:\n        deal_id = row['id'].strip()\n        updated = timestamp(row['updatedAt'])\n        if not deal_id or deal_id != row['id'] or updated >= boundary:\n            raise ValueError('Use canonical deal IDs and update times before the snapshot cutoff')\n        grouped[deal_id].append((updated, row))\n\n    chosen = {}\n    conflicts = set()\n    for deal_id, copies in grouped.items():\n        newest = max(stamp for stamp, _ in copies)\n        rows_at_head = [row for stamp, row in copies if stamp == newest]\n        candidate = rows_at_head[0]\n        if any(row != candidate for row in rows_at_head[1:]):\n            conflicts.add(deal_id)\n        elif candidate['stage'] not in STAGES:\n            conflicts.add(deal_id)\n        else:\n            chosen[deal_id] = candidate\n    return chosen, conflicts\n\n\ndef gbp_total(rows):\n    pence = 0\n    excluded = []\n    for deal in rows:\n        amount = deal.get('amountPence')\n        if deal['currency'] != 'GBP' or type(amount) is not int or amount < 0:\n            excluded.append(deal['id'])\n        else:\n            pence += amount\n    return {'pence': pence, 'excludedDealIds': sorted(excluded)}\n\n\ndef risk_reasons(row, cutoff):\n    reasons = []\n    if not row['owner'].strip():\n        reasons.append('owner_missing')\n    if not row['nextStep'].strip():\n        reasons.append('next_step_missing')\n    close_date = row['expectedClose']\n    if close_date and date.fromisoformat(close_date) < cutoff.date():\n        reasons.append('expected_close_passed')\n    activity = row['lastActivityAt']\n    if not activity:\n        reasons.append('activity_not_recorded')\n    else:\n        last_activity = timestamp(activity)\n        if last_activity >= cutoff:\n            raise ValueError('Last activity must precede the snapshot cutoff')\n        if last_activity < cutoff - timedelta(days=7):\n            reasons.append('activity_older_than_seven_days')\n    return reasons\n\n\ndef weekly_pipeline(weekEnding, before, after):\n    end_date = date.fromisoformat(weekEnding)\n    if end_date.weekday() != 0 or end_date.isoformat() != weekEnding:\n        raise ValueError('weekEnding must be a Monday in YYYY-MM-DD')\n    end = datetime.combine(end_date, time.min, LONDON)\n    start = end - timedelta(days=7)\n    opening, opening_conflicts = snapshot(before, start)\n    closing, closing_conflicts = snapshot(after, end)\n    uncertain = opening_conflicts | closing_conflicts\n\n    new_ids = sorted(closing.keys() - opening.keys() - uncertain)\n    absent = sorted(opening.keys() - closing.keys() - uncertain)\n    matched = sorted((opening.keys() & closing.keys()) - uncertain)\n    changes = [{'id': key, 'fromStage': opening[key]['stage'], 'toStage': closing[key]['stage']}\n               for key in matched if opening[key]['stage'] != closing[key]['stage']]\n    won = [closing[change['id']] for change in changes\n           if change['fromStage'] in OPEN and change['toStage'] == 'won']\n    lost = [change['id'] for change in changes\n            if change['fromStage'] in OPEN and change['toStage'] == 'lost']\n    open_deals = [row for deal_id, row in sorted(closing.items())\n                  if deal_id not in uncertain and row['stage'] in OPEN]\n    risks = [{'id': row['id'], 'reasons': reasons} for row in open_deals\n             if (reasons := risk_reasons(row, end))]\n    return {\n        'window': {'timezone': 'Europe/London',\n                   'startInclusiveUtc': start.astimezone(timezone.utc).isoformat(),\n                   'endExclusiveUtc': end.astimezone(timezone.utc).isoformat()},\n        'currentOpenDealIds': [row['id'] for row in open_deals],\n        'currentOpenGbp': gbp_total(open_deals),\n        'newSnapshotDealIds': new_ids,\n        'knownWonDealIds': [row['id'] for row in won],\n        'knownWonGbp': gbp_total(won),\n        'knownLostDealIds': lost,\n        'stageChanges': changes,\n        'riskChecks': risks,\n        'requiresReconciliation': {'conflictingOrUnmappedDealIds': sorted(uncertain), 'absentFromEndSnapshot': absent},\n    }\n\ncode_context.output = weekly_pipeline(**code_context.input)\n",
+            "language": "python",
+            "runtime": "python3.10",
+            "executionContext": "flowNode",
+            "params": [
+              {
+                "key": "weekEnding"
+              },
+              {
+                "key": "before"
+              },
+              {
+                "key": "after"
+              }
+            ]
+          }
+        },
+        {
+          "id": "node_end",
+          "type": "end",
+          "name": "输出周报与待核对商机",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "window": {
+                "type": "object",
+                "properties": {
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "startInclusiveUtc": {
+                    "type": "string"
+                  },
+                  "endExclusiveUtc": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "timezone",
+                  "startInclusiveUtc",
+                  "endExclusiveUtc"
+                ],
+                "additionalProperties": false
+              },
+              "currentOpenDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "currentOpenGbp": {
+                "type": "object",
+                "properties": {
+                  "pence": {
+                    "type": "integer"
+                  },
+                  "excludedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "pence",
+                  "excludedDealIds"
+                ],
+                "additionalProperties": false
+              },
+              "newSnapshotDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knownWonDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "knownWonGbp": {
+                "type": "object",
+                "properties": {
+                  "pence": {
+                    "type": "integer"
+                  },
+                  "excludedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "pence",
+                  "excludedDealIds"
+                ],
+                "additionalProperties": false
+              },
+              "knownLostDealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stageChanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fromStage": {
+                      "type": "string"
+                    },
+                    "toStage": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "fromStage",
+                    "toStage"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "riskChecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reasons"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "requiresReconciliation": {
+                "type": "object",
+                "properties": {
+                  "conflictingOrUnmappedDealIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "absentFromEndSnapshot": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "conflictingOrUnmappedDealIds",
+                  "absentFromEndSnapshot"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "window",
+              "currentOpenDealIds",
+              "currentOpenGbp",
+              "newSnapshotDealIds",
+              "knownWonDealIds",
+              "knownWonGbp",
+              "knownLostDealIds",
+              "stageChanges",
+              "riskChecks",
+              "requiresReconciliation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge_input_calculate",
+          "from": "node_input",
+          "to": "node_calculate"
+        },
+        {
+          "id": "edge_calculate_end",
+          "from": "node_calculate",
+          "to": "node_end"
+        }
+      ]
+    },
+    "bindings": {
+      "byNodeId": {
+        "node_calculate": [
+          {
+            "target": "$.weekEnding",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.weekEnding"
+            }
+          },
+          {
+            "target": "$.before",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.before"
+            }
+          },
+          {
+            "target": "$.after",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.after"
+            }
+          }
+        ],
+        "node_end": [
+          {
+            "target": "$",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_calculate.output"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

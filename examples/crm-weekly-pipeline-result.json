@@ -1,0 +1,82 @@
+{
+  "window": {
+    "timezone": "Europe/London",
+    "startInclusiveUtc": "2026-11-30T00:00:00+00:00",
+    "endExclusiveUtc": "2026-12-07T00:00:00+00:00"
+  },
+  "currentOpenDealIds": [
+    "DEAL-01",
+    "DEAL-04",
+    "DEAL-05",
+    "DEAL-07"
+  ],
+  "currentOpenGbp": {
+    "pence": 180000,
+    "excludedDealIds": [
+      "DEAL-05",
+      "DEAL-07"
+    ]
+  },
+  "newSnapshotDealIds": [
+    "DEAL-04",
+    "DEAL-05",
+    "DEAL-07"
+  ],
+  "knownWonDealIds": [
+    "DEAL-02"
+  ],
+  "knownWonGbp": {
+    "pence": 180000,
+    "excludedDealIds": []
+  },
+  "knownLostDealIds": [
+    "DEAL-03"
+  ],
+  "stageChanges": [
+    {
+      "id": "DEAL-01",
+      "fromStage": "qualified",
+      "toStage": "proposal"
+    },
+    {
+      "id": "DEAL-02",
+      "fromStage": "proposal",
+      "toStage": "won"
+    },
+    {
+      "id": "DEAL-03",
+      "fromStage": "qualified",
+      "toStage": "lost"
+    }
+  ],
+  "riskChecks": [
+    {
+      "id": "DEAL-04",
+      "reasons": [
+        "next_step_missing"
+      ]
+    },
+    {
+      "id": "DEAL-05",
+      "reasons": [
+        "owner_missing",
+        "expected_close_passed",
+        "activity_not_recorded"
+      ]
+    },
+    {
+      "id": "DEAL-07",
+      "reasons": [
+        "activity_older_than_seven_days"
+      ]
+    }
+  ],
+  "requiresReconciliation": {
+    "conflictingOrUnmappedDealIds": [
+      "DEAL-06"
+    ],
+    "absentFromEndSnapshot": [
+      "DEAL-08"
+    ]
+  }
+}

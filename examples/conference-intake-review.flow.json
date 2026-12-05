@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "v1",
+  "kind": "Flow",
+  "mode": "draft",
+  "metadata": {
+    "name": "会议交流发言收件验收合成演练 20261205",
+    "description": "合成来件核对附件和字段，标记同单位多件，供会务人员核对。"
+  },
+  "spec": {
+    "timeZone": "Asia/Shanghai",
+    "graph": {
+      "nodes": [
+        {
+          "id": "node_input",
+          "type": "start",
+          "name": "读取合成交流发言来件",
+          "endpoint": {
+            "kind": "sync"
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "messageId": {
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "string"
+                    },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "size"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "submission": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "unit": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "unitProfile": {
+                          "type": "string"
+                        },
+                        "contact": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string"
+                            },
+                            "phone": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "unit",
+                            "role",
+                            "phone",
+                            "email"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "unit",
+                        "summary",
+                        "unitProfile",
+                        "contact"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "subject",
+                    "attachments",
+                    "submission"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "subjectSuffix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "messages",
+              "subjectSuffix"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "node_review",
+          "type": "call",
+          "name": "核对附件和同单位来件",
+          "endpoint": {
+            "actionId": "act_e4be1f4074fe11f18a5a63dc241e2b7d",
+            "connectorId": "conn_CeoRGkPjzwyj7bUNb6t2hQ",
+            "kind": "action",
+            "tenantId": "tn_official0000",
+            "version": "v1"
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "messageId": {
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "string"
+                    },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "size"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "submission": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "unit": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "unitProfile": {
+                          "type": "string"
+                        },
+                        "contact": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string"
+                            },
+                            "phone": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "unit",
+                            "role",
+                            "phone",
+                            "email"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "unit",
+                        "summary",
+                        "unitProfile",
+                        "contact"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "subject",
+                    "attachments",
+                    "submission"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "subjectSuffix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "messages",
+              "subjectSuffix"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "messageId": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "wordFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "checks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "unit",
+                    "title",
+                    "wordFiles",
+                    "checks",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "conflictingMessageIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "records",
+              "conflictingMessageIds"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "code": "from collections import Counter\nfrom unicodedata import normalize\n\n\nCONTACT_FIELDS = ('name', 'unit', 'role', 'phone', 'email')\n\n\ndef unit_key(value):\n    return ''.join(normalize('NFKC', value).split())\n\n\ndef review(messages, subjectSuffix):\n    suffix = unit_key(subjectSuffix)\n    if not suffix:\n        raise ValueError('Supply a subject suffix for the event')\n    messages_by_id = {}\n    conflicting_ids = set()\n    for mail in messages:\n        message_id = mail['messageId']\n        if not message_id or message_id != message_id.strip():\n            raise ValueError('Use an original, nonempty message identifier')\n        existing = messages_by_id.setdefault(message_id, mail)\n        if existing != mail:\n            conflicting_ids.add(message_id)\n\n    units = Counter(unit_key(mail['submission']['unit']) for key, mail in messages_by_id.items()\n                    if key not in conflicting_ids)\n    records = []\n    for message_id, mail in messages_by_id.items():\n        if message_id in conflicting_ids:\n            continue\n        item = mail['submission']\n        unit = unit_key(item['unit'])\n        subject = unit_key(mail['subject'])\n        checks = []\n        if not unit or not subject.endswith(suffix) or unit not in subject.removesuffix(suffix):\n            checks.append('subject_or_unit')\n        if unit and units[unit] > 1:\n            checks.append('multiple_submissions_for_unit')\n        word = [entry['name'] for entry in mail['attachments']\n                if entry['size'] > 0 and entry['name'].lower().endswith(('.docx', '.doc'))]\n        if not word:\n            checks.append('word_attachment')\n        for field in ('title', 'summary', 'unitProfile'):\n            if not item[field].strip():\n                checks.append(field)\n        for field in CONTACT_FIELDS:\n            if not item['contact'][field].strip():\n                checks.append(f'contact.{field}')\n        records.append({'messageId': message_id, 'unit': item['unit'], 'title': item['title'],\n                        'wordFiles': word, 'checks': checks, 'status': 'NEEDS_CHECK' if checks else 'READY_FOR_REVIEW'})\n    return {'records': records, 'conflictingMessageIds': sorted(conflicting_ids)}\n\ncode_context.output = review(**code_context.input)\n",
+            "language": "python",
+            "runtime": "python3.10",
+            "executionContext": "flowNode",
+            "params": [
+              {
+                "key": "messages"
+              },
+              {
+                "key": "subjectSuffix"
+              }
+            ]
+          }
+        },
+        {
+          "id": "node_end",
+          "type": "end",
+          "name": "输出会务待核对记录",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "messageId": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "wordFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "checks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "messageId",
+                    "unit",
+                    "title",
+                    "wordFiles",
+                    "checks",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "conflictingMessageIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "records",
+              "conflictingMessageIds"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge_input_review",
+          "from": "node_input",
+          "to": "node_review"
+        },
+        {
+          "id": "edge_review_end",
+          "from": "node_review",
+          "to": "node_end"
+        }
+      ]
+    },
+    "bindings": {
+      "byNodeId": {
+        "node_review": [
+          {
+            "target": "$.messages",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.messages"
+            }
+          },
+          {
+            "target": "$.subjectSuffix",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.subjectSuffix"
+            }
+          }
+        ],
+        "node_end": [
+          {
+            "target": "$",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_review.output"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

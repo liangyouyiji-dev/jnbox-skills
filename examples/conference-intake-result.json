@@ -1,0 +1,53 @@
+{
+  "conflictingMessageIds": [
+    "sample-5@example.invalid"
+  ],
+  "records": [
+    {
+      "unit": "样例甲学校",
+      "checks": [],
+      "wordFiles": [
+        "办学经验交流.docx"
+      ],
+      "messageId": "sample-1@example.invalid",
+      "title": "办学经验交流",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "unit": "样例乙学校",
+      "checks": [
+        "word_attachment",
+        "summary",
+        "contact.role"
+      ],
+      "wordFiles": [],
+      "messageId": "sample-2@example.invalid",
+      "title": "课程建设交流",
+      "status": "NEEDS_CHECK"
+    },
+    {
+      "unit": "样例丙学校",
+      "checks": [
+        "multiple_submissions_for_unit"
+      ],
+      "wordFiles": [
+        "教师培养初稿.docx"
+      ],
+      "messageId": "sample-3@example.invalid",
+      "title": "教师培养初稿",
+      "status": "NEEDS_CHECK"
+    },
+    {
+      "unit": "样例丙学校",
+      "checks": [
+        "multiple_submissions_for_unit"
+      ],
+      "wordFiles": [
+        "教师培养修订稿.docx"
+      ],
+      "messageId": "sample-4@example.invalid",
+      "title": "教师培养修订稿",
+      "status": "NEEDS_CHECK"
+    }
+  ]
+}
