@@ -14,6 +14,14 @@
 
 复制[设备询价样例文本](equipment-rfq-sample.txt)，粘贴到[免注册预览](https://liangyouyiji.com/help/email-attachment-automation?utm_source=equipment_rfq_demo&utm_medium=owned_trial&utm_campaign=rfq_pilot#rfq-preview)。两个数量 12 台和 18 台会同时显示为待核对。英文草稿请客户确认数量并补充图纸和收货地，业务员可把确认后的规格带回报价流程。
 
+## 先看数量冲突怎样进入报价前复核
+
+这段动图录自官网，用的是一封合成风机询价。数量只写 12 台时，销售看到两项待补资料。出现第二处「18 台」后，两种数量会同时列在核对清单里，英文草稿也会请买家确认数量及单位。销售仍能查到电压和安装位置，先问清缺项，再进入报价。
+
+![官网询盘预览。加入第二个数量后，12 台和 18 台都进入人工核对。](inquiry-quantity-review.gif)
+
+[免注册试填询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_quantity_demo#rfq-preview) · [预约协助配置收件和核对规则](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_quantity_demo)
+
 ## 换成自己的一封邮件
 
 1. [注册并打开询盘演示](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_UoopsnubziO95u4ZFcIhSP)，先核对样例结果。
