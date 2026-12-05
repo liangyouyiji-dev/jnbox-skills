@@ -1,0 +1,10 @@
+source,account_id,lead_id,email,phone,note
+tencent_ads,demo-tencent,0101,shared@example.invalid,,腾讯广告样例
+oceanengine,demo-oceanengine,0101,shared@example.invalid,,巨量引擎样例
+baidu_marketing,demo-baidu,0102,baidu@example.invalid,,百度营销样例
+kuaishou_ads,demo-kuaishou,0103,kuaishou@example.invalid,,快手磁力引擎样例
+xiaohongshu,demo-xhs,0104,xhs@example.invalid,,小红书导出样例
+meituan,demo-meituan,0105,meituan@example.invalid,,美团导出样例
+inbound_mail,demo-mail,0106,mail@example.invalid,,询盘邮件转成的记录
+tencent_ads,demo-tencent,0101,shared@example.invalid,,同一账号重复投递
+oceanengine,demo-oceanengine,0107,,,缺少联系方式
