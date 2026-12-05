@@ -25,6 +25,14 @@ https://github.com/liangyouyiji-dev/jnbox-skills/tree/main/skills/jnbox
 npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox
 ```
 
+也可以直接从锦囊匣官网安装同一套技能。运行命令后选择你的 Agent。
+
+```bash
+npx skills add https://liangyouyiji.com --skill jnbox
+```
+
+官网[技能发现索引](https://liangyouyiji.com/.well-known/agent-skills/index.json)提供版本固定的技能包和 SHA-256 摘要。当前包的 19 个文件与签名发行 v7.0.5 导出的技能一致。安装后可先[看一批留言的待审结果](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=domain_skill#comment-review)，再用合成样例运行一次。
+
 首次使用可以告诉 Agent：
 
 > 先用 jnbox 查看有哪种微信公众号草稿动作，以及需要哪些账号权限。请给我一份可确认的计划，等我选定公众号和稿件，再准备草稿并回读结果。
