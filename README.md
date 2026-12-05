@@ -51,6 +51,16 @@ codex plugin list --marketplace liangyouyiji-jnbox
 
 已用 Codex CLI 0.164.0 验证安装，并在新会话可用的技能列表中核对到锦囊匣技能。安装后[预览一篇公众号草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codex&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。在新会话中把任务交给 Codex。实际试做需要在同一环境[安装 jnbox 并登录锦囊匣](https://liangyouyiji.com/help/jnbox-install)，再由公众号管理员完成授权。Agent 写好草稿并回查结果，运营人员在工作台核对。
 
+### GitHub Copilot
+
+在你的 Git 项目里安装技能，再打开该项目的 Copilot 会话。
+
+```bash
+gh skill install liangyouyiji-dev/jnbox-skills jnbox --agent github-copilot --scope project
+```
+
+先[打开公众号草稿样例并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github_copilot&utm_medium=agent_skill&utm_campaign=wechat_draft#draft-preview)。真实试做需要在同一环境安装 `jnbox`，登录自己的工作区并完成公众号授权。Agent 准备并回读草稿，运营人员在公众号后台核对。
+
 ### Claude Code
 
 运行以下命令，把技能安装到当前项目。
