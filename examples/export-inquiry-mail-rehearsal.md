@@ -58,3 +58,5 @@
 [预约试做一条展后询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=example&utm_campaign=trade_show_rfq_revision)
 
 类似的收件流程还可以从[取件邮件的调度核对](pickup-mail-handoff.md)试做，检查缺地址和两个建议时间怎样交给调度员。
+
+[看带图纸或明确需求的询盘怎样交给销售](inquiry-screening-handoff.md)

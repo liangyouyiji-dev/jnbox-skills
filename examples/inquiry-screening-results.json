@@ -1,0 +1,88 @@
+{
+  "scope": "four synthetic inputs through the complete draft flow",
+  "cases": [
+    {
+      "case": "drawing",
+      "sourceMessageId": "rfq-screening-1@example.invalid",
+      "subject": "Synthetic vision equipment quotation request",
+      "status": "ready_for_sales_review",
+      "details": {
+        "workpiece": "",
+        "inspectionTarget": "",
+        "throughputCandidates": [],
+        "expectedDrawing": "layout-a.pdf"
+      },
+      "evidence": [
+        "Drawing named in email: layout-a.pdf"
+      ],
+      "drawingFiles": [
+        "layout-a.pdf"
+      ],
+      "checks": [],
+      "draftReply": "",
+      "humanReviewRequired": true
+    },
+    {
+      "case": "missing",
+      "sourceMessageId": "rfq-screening-2@example.invalid",
+      "subject": "Synthetic vision equipment quotation request",
+      "status": "needs_information",
+      "details": {
+        "workpiece": "",
+        "inspectionTarget": "",
+        "throughputCandidates": [],
+        "expectedDrawing": "layout-b.pdf"
+      },
+      "evidence": [],
+      "drawingFiles": [],
+      "checks": [
+        "Please resend the referenced drawing layout-b.pdf."
+      ],
+      "draftReply": "Thank you for your inquiry. Please resend the referenced drawing layout-b.pdf.",
+      "humanReviewRequired": true
+    },
+    {
+      "case": "clear",
+      "sourceMessageId": "rfq-screening-3@example.invalid",
+      "subject": "Synthetic vision equipment quotation request",
+      "status": "ready_for_sales_review",
+      "details": {
+        "workpiece": "USB-C connector housing",
+        "inspectionTarget": "Missing pins",
+        "throughputCandidates": [
+          "40 parts per minute"
+        ],
+        "expectedDrawing": ""
+      },
+      "evidence": [
+        "Email specifies the workpiece, inspection target and target throughput."
+      ],
+      "drawingFiles": [],
+      "checks": [],
+      "draftReply": "",
+      "humanReviewRequired": true
+    },
+    {
+      "case": "conflict",
+      "sourceMessageId": "rfq-screening-4@example.invalid",
+      "subject": "Synthetic vision equipment quotation request",
+      "status": "needs_information",
+      "details": {
+        "workpiece": "USB-C connector housing",
+        "inspectionTarget": "Missing pins",
+        "throughputCandidates": [
+          "40 parts per minute",
+          "60 parts per minute"
+        ],
+        "expectedDrawing": ""
+      },
+      "evidence": [],
+      "drawingFiles": [],
+      "checks": [
+        "Please confirm throughput: 40 parts per minute or 60 parts per minute."
+      ],
+      "draftReply": "Thank you for your inquiry. Please confirm throughput: 40 parts per minute or 60 parts per minute.",
+      "humanReviewRequired": true
+    }
+  ]
+}
