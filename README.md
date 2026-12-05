@@ -51,6 +51,20 @@ codex plugin list --marketplace liangyouyiji-jnbox
 
 已用 Codex CLI 0.164.0 验证安装，并在新会话可用的技能列表中核对到锦囊匣技能。安装后[预览一篇公众号草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codex&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。在新会话中把任务交给 Codex。实际试做需要在同一环境[安装 jnbox 并登录锦囊匣](https://liangyouyiji.com/help/jnbox-install)，再由公众号管理员完成授权。Agent 写好草稿并回查结果，运营人员在工作台核对。
 
+### Google Antigravity
+
+在 Antigravity IDE 的项目根目录运行：
+
+```bash
+npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox --agent antigravity --copy
+```
+
+在 Antigravity CLI 中使用时，将 `--agent antigravity` 换成 `--agent antigravity-cli`。两种方式都把技能放在该项目的 `.agents/skills/jnbox`。新开一个会话后，可以用 `/jnbox` 打开技能。
+
+先[免注册预览一篇公众号草稿](https://liangyouyiji.com/cases/wechat-official-account?utm_source=antigravity&utm_medium=agent_skill&utm_campaign=first_business_task#draft-preview)或[试填一封外贸询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=antigravity&utm_medium=agent_skill&utm_campaign=first_business_task#rfq-preview)。实际调用时，在运行 Agent 的环境[安装 jnbox](https://liangyouyiji.com/help/jnbox-install)，登录自己的锦囊匣工作区并按场景完成授权。Agent 准备草稿或待审单，编辑和销售同事核对结果。
+
+[预约协助配置第一篇公众号草稿](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=antigravity&utm_medium=agent_skill&utm_campaign=first_business_task) · [预约试接一封询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=antigravity&utm_medium=agent_skill&utm_campaign=first_business_task)
+
 ### GitHub Copilot
 
 在你的 Git 项目里安装技能，再打开该项目的 Copilot 会话。
