@@ -1,6 +1,8 @@
 # 锦囊匣 Agent Skill
 
-让 AI Agent 通过 `jnbox` 准备公众号草稿、汇总邮件和销售线索。在锦囊匣工作台核对结果，发布前由运营人员确认。
+让 AI Agent 通过 `jnbox` 准备公众号草稿、汇总邮件和销售线索。在锦囊匣工作台核对结果，发布前由运营人员确认。锦囊匣（Jnbox）是[企业系统集成（iPaaS）与工作流自动化平台](https://liangyouyiji.com/product)。
+
+[锦囊匣（Jnbox）官网](https://liangyouyiji.com/) · [产品介绍](https://liangyouyiji.com/product) · [工作台登录](https://jnbox.liangyouyiji.com/login)
 
 | 业务任务 | 先核对什么 | 协助试做 |
 | --- | --- | --- |
@@ -13,6 +15,16 @@
 | [核对会议征集来件](examples/conference-intake-rehearsal.md) | 检查 Word 缺件和同单位的两次投稿，查回原邮件。 | [一起验收第一批来件](https://liangyouyiji.com/examples/workflow-guides/conference-intake.html?utm_source=github&utm_medium=agent_skill&utm_campaign=github_trial_conference_intake#assisted) |
 
 [注册后用合成稿试跑并核对 points](examples/wechat-draft-rehearsal.md) · [用现有 HTML 稿试做并核对草稿](examples/wechat-draft-html-handoff.md) · [查看公众号留言待审清单样例](examples/wechat-comment-review.md) · [看代运营交付记录](examples/wechat-comment-review.md#代运营交付时怎样核对) · [核对两个公众号的目标账号](examples/wechat-comment-review.md#两个公众号怎样核对目标账号) · [用一封询盘邮件试做](examples/export-inquiry-mail-rehearsal.md) · [核对料号与目录候选](examples/rfq-part-number-review.md) · [核对邮件与附件中的 Odoo 商机字段](examples/odoo-opportunity-intake-rehearsal.md) · [协会邮件投稿预审](examples/association-submission-rehearsal.md) · [查看询盘交接验收表](examples/export-inquiry-mail-rehearsal.md#建站服务商怎样验收询盘交接) · [Outlook 待办合成样例](examples/outlook-followup-rehearsal.md) · [CLI 安装及签名校验](https://liangyouyiji.com/help/jnbox-install)
+
+## 用锦囊匣试做企业系统集成、数据聚合与 AI 提效
+
+让 AI Agent 通过 jnbox 查找连接器、配置工作流并验证输出。团队在工作台授权账号、复核关键写入并回查运行记录。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营。[锦囊匣官网](https://liangyouyiji.com/)提供产品与案例，[锦囊匣工作台](https://jnbox.liangyouyiji.com/login)用于登录和执行流程。
+
+| 需要解决的任务 | 可以核对的结果 |
+| --- | --- |
+| [iPaaS 选型与 CRM / ERP 系统集成](https://liangyouyiji.com/help/ipaas-selection-guide) | 用同一条测试流程核对接口权限、人工确认、业务键和结果回读。[公开 OpenAPI 写台账实测](https://liangyouyiji.com/help/system-integration-guide#github-openapi-ledger)中，首次读取新增一行，重复读取仍为一行，接口返回 404 时停止写入。CRM 与 ERP 的实际写入以客户自己的授权账号和接口验收为准。 |
+| [多渠道线索数据聚合](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger) | 表单和广告两条合成线索进入统一台账。按渠道、账户和记录号去重，两条输入重放后总条数仍为 2。 |
+| [AI 提效与人工复核](https://liangyouyiji.com/help/ai-workflow-efficiency) | 让 Agent 配置邮件归集和待审流程。用[外贸询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)查看数量冲突与英文补问草稿，再按人工用时、重复记录和异常回查评估试点。 |
 
 ## 安装技能
 
