@@ -2,6 +2,8 @@
 
 An agent uses `jnbox` to compare structured request-for-quotation (RFQ) lines with an approved catalog snapshot. The sales reviewer sees the original part number, quantity and source row alongside each catalog candidate. The review record also carries the original message ID and the catalog version.
 
+[Try your own BOM and catalog CSVs in the browser](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=owned_repository&utm_campaign=bom_review#bom-review). The preview lists matches and exceptions by row. Your files are processed on the page. You can download the structured input for an agent or request help setting up intake.
+
 ## Five example lines
 
 | Source row | Requested part | Quantity | Review result |
