@@ -1,0 +1,45 @@
+{
+  "product": "锦囊匣（Jnbox）",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "scenario": "CRM 商机审批、ERP 销售订单回查与源商机回写",
+  "testedOn": "2026-12-05",
+  "scope": "锦囊匣流程引擎隔离运行，两端为合成原生数据表，未访问第三方 CRM 或 ERP。",
+  "externalProviderCalls": 0,
+  "results": [
+    {
+      "case": "人工确认前",
+      "dealKey": "CRM-SIM-01",
+      "orderCount": 0,
+      "crmOrderNumber": null,
+      "approvalDisplays": {
+        "dealKey": "CRM-SIM-01",
+        "sku": "DEMO-PART-A",
+        "quantity": 2
+      }
+    },
+    {
+      "case": "人工确认后",
+      "dealKey": "CRM-SIM-01",
+      "orderCount": 1,
+      "orderNumber": "SIM-SO-CRM-SIM-01",
+      "sku": "DEMO-PART-A",
+      "quantity": 2,
+      "crmSameSourceRecord": true,
+      "crmOrderNumber": "SIM-SO-CRM-SIM-01"
+    },
+    {
+      "case": "独立运行重放",
+      "dealKey": "CRM-SIM-01",
+      "orderCount": 1,
+      "sameOrderRecord": true,
+      "newApprovalTaskCount": 0,
+      "orderWriteNodeCount": 0
+    },
+    {
+      "case": "终止审批",
+      "dealKey": "CRM-SIM-02",
+      "orderCount": 0,
+      "crmOrderNumber": null
+    }
+  ]
+}
