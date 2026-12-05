@@ -51,6 +51,18 @@ codex plugin list --marketplace liangyouyiji-jnbox
 
 已用 Codex CLI 0.164.0 验证安装，并在新会话可用的技能列表中核对到锦囊匣技能。安装后[预览一篇公众号草稿并复制任务](https://liangyouyiji.com/cases/wechat-official-account?utm_source=codex&utm_medium=agent_plugin&utm_campaign=wechat_draft#draft-preview)。在新会话中把任务交给 Codex。实际试做需要在同一环境[安装 jnbox 并登录锦囊匣](https://liangyouyiji.com/help/jnbox-install)，再由公众号管理员完成授权。Agent 写好草稿并回查结果，运营人员在工作台核对。
 
+### DeepSeek Harness
+
+在 Harness 所打开的项目根目录安装锦囊匣技能。
+
+```bash
+npx skills add liangyouyiji-dev/jnbox-skills --skill jnbox --agent universal --copy
+```
+
+DeepSeek Harness 从该项目的 `.agents/skills/jnbox` 发现并打开技能。可以先用[免注册样例核对一封设备询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=deepseek_harness&utm_medium=agent_skill&utm_campaign=first_inquiry#rfq-preview)。试做自己的询盘时，[在 Agent 所在环境安装 jnbox](https://liangyouyiji.com/help/jnbox-install)，登录工作区，把一封脱敏来信交给 Agent。它准备待审单，销售核对原邮件、附件和英文补问草稿。
+
+[预约协助试接一封外贸询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=deepseek_harness&utm_medium=agent_skill&utm_campaign=first_inquiry) · [预约试做表单和邮箱线索交接](https://liangyouyiji.com/contact?service=lead-handoff&utm_source=deepseek_harness&utm_medium=agent_skill&utm_campaign=lead_handoff)
+
 ### Google Antigravity
 
 在 Antigravity IDE 的项目根目录运行：
