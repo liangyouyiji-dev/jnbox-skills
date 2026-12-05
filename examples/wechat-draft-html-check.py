@@ -5,6 +5,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class ArticleMarkup(HTMLParser):
@@ -30,6 +31,14 @@ def prepare(args):
     if not args.title.strip() or not args.cover.strip() or not html.strip():
         raise ValueError('需要标题、非空 HTML 正文和同一公众号的封面素材 ID。')
     article = {'title': args.title, 'content': html, 'thumb_media_id': args.cover}
+    if args.source_url is not None:
+        url = urlsplit(args.source_url)
+        port = url.port
+        if (url.scheme not in ('http', 'https') or not url.hostname
+                or url.username is not None or port == 0
+                or any(char.isspace() or char == '\\' for char in args.source_url)):
+            raise ValueError('阅读原文需要一个完整的 http 或 https 链接。')
+        article['content_source_url'] = args.source_url
     emit({'Body': {'articles': [article]}})
     return 0
 
@@ -50,6 +59,8 @@ def compare(args):
     before_markup = ArticleMarkup(before_html)
     after_markup = ArticleMarkup(after_html)
     fields = {key: before[key] == after.get(key) for key in ('title', 'thumb_media_id', 'content')}
+    if 'content_source_url' in before:
+        fields['content_source_url'] = before['content_source_url'] == after.get('content_source_url')
     emit({'fieldsUnchanged': fields,
           'beforeHtmlSha256': sha256(before_html.encode()).hexdigest(),
           'afterHtmlSha256': sha256(after_html.encode()).hexdigest(),
@@ -65,6 +76,7 @@ def main():
     write.add_argument('html', type=Path)
     write.add_argument('--title', required=True)
     write.add_argument('--cover', required=True)
+    write.add_argument('--source-url', help='公众号稿件底部的「阅读原文」链接')
     write.set_defaults(run=prepare)
     read = modes.add_parser('compare')
     read.add_argument('input', type=Path)

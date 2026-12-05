@@ -27,6 +27,18 @@ python3 wechat-draft-html-check.py compare draft-input.json draft-readback.json
 
 脚本逐项检查标题、封面 ID 和正文，并列出完全消失的 HTML 标签及图片链接是否变化。即使标签都在，只要样式或空白发生改变，正文摘要也会不同。请在公众号草稿箱核对实际显示，尤其是表格、图片、代码块和暗色模式。详情结果缺少正文时，可直接在有权限的草稿箱检查。
 
-这份样稿已按正式目录的两项 v1 动作合同核对请求和响应，使用合成回执验证了原文一致、表格消失、样式变化和正文缺失的结果。不同公众号和编辑器的实际显示效果以试做为准。
+## 核对「阅读原文」能否回到自己的博客
+
+如果同一篇文章先发在博客，把文章的永久链接交给 Agent。它通过 jnbox 准备草稿时把链接填进 `Body.articles[0].content_source_url`。以下命令生成供编辑核对的请求文件，`example.com` 是样例域名。
+
+```bash
+python3 wechat-draft-html-check.py prepare wechat-draft-format.sample.html \
+  --title '周六设备保养课' --cover sample_cover_media_id \
+  --source-url 'https://example.com/notes/equipment?from=wechat#details' > draft-input.json
+```
+
+草稿回读后运行上一节的 `compare`。`fieldsUnchanged.content_source_url` 为 `true` 表示回读链接与提交值逐字一致，包括查询参数和页面定位。链接被改动或回读缺字段会得到 `false`，可由编辑在公众号草稿箱核对实际目标。
+
+这份样稿已按正式目录的两项 v1 动作合同核对请求和响应，并用合成回执验证正文和原文链接的差异。请在授权公众号的草稿箱核对实际显示和跳转。
 
 [查看公众号草稿案例](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=agent_skill&utm_campaign=wechat_html_handoff#draft-preview) · [预约用现有稿件试做](https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=agent_skill&utm_campaign=wechat_html_handoff)
