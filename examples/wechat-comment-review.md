@@ -53,6 +53,20 @@
 
 [注册后试做留言待审](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_dnDcRNuE0IwxeBtBdpvUKR) · [查看最新套餐和价格](https://liangyouyiji.com/pricing?utm_source=github&utm_medium=agent_skill&utm_campaign=wechat_team_trial)
 
+### 已有渠道推广码时怎样转发试做
+
+让 Agent 通过 jnbox 整理一批脱敏留言，客户在工作台核对拟回复、资料依据和转人工清单。已经开通渠道链接的合作方，可以把自己的推广码和这个试用任务放进同一个注册链接。
+
+将下方的 `YOUR_CODE` 换成渠道中心提供的推广码，保留 `redirect_path` 后面的内容。
+
+```text
+https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_dnDcRNuE0IwxeBtBdpvUKR&ref=YOUR_CODE
+```
+
+客户用邮箱注册时，可以核对预填的推广码并自行勾选确认。跳过确认也能正常注册并继续试做。微信扫码首登也可进入同一试用，当前扫码创建工作台的表单没有推广码确认入口。有推荐归因需求的合作方，可以把邮箱注册入口说明给客户，由客户自行选择。
+
+第一次交付可以用上面的 6 条合成留言。请客户核对 2 条待审回复、3 条待人工核实和 1 条无需回复建议。合作方应向客户说明所分享链接包含推广码。
+
 ## 两个公众号怎样核对目标账号
 
 同一团队同时做品牌稿和教学稿时，先让 Agent 用 jnbox 把两篇稿件分别对应到指定公众号的授权账号。编辑在工作台核对账号、稿件与草稿回执，确认后再决定是否发表。
