@@ -30,3 +30,17 @@ python3 examples/sales_lead_preview.py examples/multichannel-lead-intake.csv
 > 用 jnbox 找到销售线索入库与跟进方案和导入预览。先对这批线索做字段映射和预览，把待入库、重复、缺联系方式的行列给我。不同渠道出现同一联系方式时保留各条来源记录。我确认后再入库。
 
 有自己的来源和台账时，可以发来一个渠道名称、希望核对的字段和一小批脱敏样例。我们可以用邮件协助对齐字段、跑首次预览，并附一份可核对的结果。 [预约邮件协助试做](https://liangyouyiji.com/contact?service=lead-handoff&utm_source=github&utm_medium=owned_repository&utm_campaign=multichannel_lead_intake) · [注册后打开线索方案](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_sxJyhJlzlruj235lpyKVSi&utm_source=github&utm_medium=owned_repository&utm_campaign=multichannel_lead_intake)
+
+## 验收第一批真实线索
+
+让 Agent 通过 `jnbox` 预览一个获准使用的广告账户和一段约定时间内的线索。投放同事可在工作台对照平台后台核对范围和条数，再决定哪些记录交给销售。时间范围先约定时区和起止点。记录原来的渠道、投放账号和线索 ID，便于后续重查。
+
+| 首批来源 | 怎样起步 | 交接前核对 |
+| --- | --- | --- |
+| 腾讯广告、巨量飞鱼或本地推、百度营销通、快手磁力引擎 | 由账号管理员完成授权，Agent 在 `jnbox` 选择对应的线索查询动作 | 同一账号和时间范围的条数、原始线索 ID、分页结果 |
+| 小红书聚光、美团点评 | 用账号持有人获准导出的文件核对列与台账字段 | 来源和账号是否随记录保留，缺线索 ID 的行如何补齐 |
+| 询盘邮箱 | 先选一类询盘，转发一封脱敏样例 | 原收件来源、主题、附件名，以及销售需要补问什么 |
+
+首批交付可以用一张清单验收，列出待交接、重复、需补齐及其原始来源。把同一批资料再预览一次，核对重复处理规则。管理员可以先批准少量记录，再验证台账回读。需要定时接入时，先按实际账号权限和平台范围验完这一小批。
+
+[预约协助配置和验收一批](https://liangyouyiji.com/contact?service=lead-handoff&utm_source=github&utm_medium=owned_repository&utm_campaign=multichannel_first_batch)
