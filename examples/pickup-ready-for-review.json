@@ -1,0 +1,7 @@
+{
+  "mail": {
+    "messageId": "pickup-sample-2@example.invalid",
+    "subject": "[DEMO-101] Office equipment pickup",
+    "text": "Business name: Sample Office\nContact name: Sample Coordinator\nPhone: +12025550101\nItems: 12 laptops and 2 monitors\nPreferred pickup time: Tuesday 10 am Pacific\nPickup address: 100 Sample Avenue, Fictional City\n"
+  }
+}

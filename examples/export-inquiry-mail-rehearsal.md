@@ -56,3 +56,5 @@
 2026 年 12 月 5 日，以上两封合成邮件经锦囊匣真实入站网关投递，分别产生一条成功运行。两条记录中的原邮件标识、附件名和大小都已回查，向买家发出 0 封邮件。示例以邮件主题中的询盘号关联，销售可分别查阅两个版本的附件记录。
 
 [预约试做一条展后询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=example&utm_campaign=trade_show_rfq_revision)
+
+类似的收件流程还可以从[取件邮件的调度核对](pickup-mail-handoff.md)试做，检查缺地址和两个建议时间怎样交给调度员。

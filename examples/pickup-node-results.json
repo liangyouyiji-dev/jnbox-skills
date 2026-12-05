@@ -1,0 +1,34 @@
+{
+  "scope": "jnbox_draft_review_node",
+  "synthetic": true,
+  "connectedCustomerInboxes": 0,
+  "outboundMessages": 0,
+  "bookingsMade": 0,
+  "cases": {
+    "missing-and-conflict": {
+      "sourceMessageId": "pickup-sample-1@example.invalid",
+      "missing": [
+        "pickup address"
+      ],
+      "conflicts": [
+        "preferred pickup time"
+      ],
+      "pickupTimeCandidates": [
+        "Tuesday 10 am Pacific",
+        "Wednesday 2 pm Pacific"
+      ],
+      "dispatchStatus": "needs_clarification",
+      "draftReply": "Thank you for your pickup request. Please provide: pickup address. Please confirm which value we should use for: preferred pickup time. Our dispatch team will review your request and confirm availability."
+    },
+    "ready-for-review": {
+      "sourceMessageId": "pickup-sample-2@example.invalid",
+      "missing": [],
+      "conflicts": [],
+      "pickupTimeCandidates": [
+        "Tuesday 10 am Pacific"
+      ],
+      "dispatchStatus": "ready_for_dispatch_review",
+      "draftReply": "Thank you for your pickup request. Our dispatch team will review your request and confirm availability."
+    }
+  }
+}
