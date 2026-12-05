@@ -39,6 +39,8 @@
 
 同一次试点放入正常、重复、需人工核对的三类来件。记录首次成功的时间、重复记录数、审批与故障恢复的用时，再将平台费、模型和接口费、人工维护费用除以核对成功的业务记录数。价目与用量以选定方案为准。 [锦囊匣定价](https://liangyouyiji.com/pricing) · [免注册询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)
 
+[查看国内中小企业 CRM 与 ERP 试点和各项实测回执](examples/sme-crm-erp-pilot.md)。
+
 ## 安装技能
 
 在支持从 GitHub 导入 Agent Skills 的客户端中导入：
