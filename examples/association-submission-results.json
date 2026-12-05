@@ -1,0 +1,37 @@
+{
+  "complete": {
+    "sourceMessageId": "volunteer-story-complete@association.example",
+    "unit": "示例志愿服务中心",
+    "title": "周末技能分享 <试做>",
+    "wordFiles": [
+      "周末技能分享.docx"
+    ],
+    "checksForEditor": [],
+    "status": "PENDING_EDITOR",
+    "previewHtml": "<section><h2>周末技能分享 &lt;试做&gt;</h2><p>社区志愿者组织了一场周末技能分享，供大家交流做法。</p></section>"
+  },
+  "missing": {
+    "sourceMessageId": "volunteer-story-missing@association.example",
+    "unit": "示例志愿服务中心",
+    "title": "周末技能分享 <试做>",
+    "wordFiles": [],
+    "checksForEditor": [
+      "核对一份明确的 Word 稿件"
+    ],
+    "status": "NEEDS_INFO",
+    "previewHtml": ""
+  },
+  "conflict": {
+    "sourceMessageId": "volunteer-story-conflict@association.example",
+    "unit": "示例志愿服务中心",
+    "title": "周末技能分享 <试做>",
+    "wordFiles": [
+      "周末技能分享.docx"
+    ],
+    "checksForEditor": [
+      "核对明确且唯一的公众号刊发授权"
+    ],
+    "status": "NEEDS_INFO",
+    "previewHtml": ""
+  }
+}
