@@ -18,6 +18,10 @@ The guide includes a [sample enquiry](odoo-opportunity-conflict-input.json), the
 
 The rehearsal reads labelled email text and a structured JSON example of the attachment. Its only action is a Jnbox Python comparison node. It creates no CRM records and sends no email.
 
+## Prepare the Odoo import after review
+
+[Turn the approved fields into one CSV row for Odoo CRM import testing](odoo-crm-import-after-review.md). The worked example preserves the enquiry reference and the buyer deadline, and shows what the sales reviewer confirms.
+
 ## Try your own intake format with us
 
 Use one redacted email and one standardized attachment. We can map both sources, configure intake for the feed you select, and help your sales reviewer accept the first sample. For an Odoo connection, first confirm your instance version, plan and access rights. Validate exact customer and opportunity fields in your instance with a read-only lookup, then agree on approval, a stable enquiry reference, and a sandbox test for duplicate prevention before enabling a write.

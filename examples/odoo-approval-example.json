@@ -1,0 +1,17 @@
+{
+  "reviewSha256": "7c9e1ccd27084918df585bd91e485add1ab032d74651c8e6787d5c3357d5e78c",
+  "sourceNamespace": "synthetic-sales-queue",
+  "fields": {
+    "requestReference": {"value": "SYN-RFQ-017"},
+    "customerName": {"value": "Sample Customer"},
+    "contactEmail": {
+      "value": "sales-contact@example.invalid",
+      "reason": "Demonstration of an email supplied and checked by the reviewer."
+    },
+    "projectName": {"value": "Synthetic Warehouse Fit-Out"},
+    "dueDate": {
+      "value": "2026-12-19",
+      "reason": "Demonstration of choosing the attachment date after checking with the simulated buyer."
+    }
+  }
+}
