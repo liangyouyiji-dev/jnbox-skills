@@ -1,0 +1,5 @@
+source,account_id,lead_id,email,note
+website,hvac-sample,web-001,service-request@example.invalid,Website service request
+email,hvac-sample,mail-019,SERVICE-REQUEST@EXAMPLE.INVALID,Separate message from the same contact
+WEBSITE,hvac-sample,web-001,service-request@example.invalid,Website delivery replay
+email,hvac-sample,mail-020,,Contact detail missing
