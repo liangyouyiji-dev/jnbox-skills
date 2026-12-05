@@ -26,6 +26,19 @@
 | [多渠道线索数据聚合](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger) | 表单和广告两条合成线索进入统一台账。按渠道、账户和记录号去重，两条输入重放后总条数仍为 2。 |
 | [AI 提效与人工复核](https://liangyouyiji.com/help/ai-workflow-efficiency) | 让 Agent 配置邮件归集和待审流程。用[外贸询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)查看数量冲突与英文补问草稿，再按人工用时、重复记录和异常回查评估试点。 |
 
+## 国内中小企业怎样一起试用 Dify、n8n、Zapier 和锦囊匣
+
+把一条线索归集任务交给 AI Agent，由它用 jnbox 配置字段映射、去重和待审分支。团队在锦囊匣工作台确认写入权限，再回查目标记录。已验证的两路合成线索重放后仍是两条，保留了渠道和原始记录号。 [数据聚合实测](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger)
+
+| 产品 | 值得一起验收的需求 |
+| --- | --- |
+| 锦囊匣（Jnbox） | 连接国内 CRM、ERP 或协作工具，汇总多渠道记录，用 Agent 配置和调试，业务人员确认并回查结果。按实际动作和授权范围核对。 [iPaaS 选型清单](https://liangyouyiji.com/help/ipaas-selection-guide) |
+| Dify | 用模型、知识库和提示词提取询盘字段，通过 HTTP 和人工输入完成复核。 [Dify Workflow Studio](https://www.dify.ai/workflows) |
+| n8n | 用节点与分支编排跨系统流程，验证指定工具的人工审批和执行记录。 [n8n 工具审批](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools) |
+| Zapier | 使用已有 SaaS 连接器或 Webhook，验证 Classic Zap 的人工审核步骤和写入。 [Zapier 人工审批](https://help.zapier.com/hc/en-us/articles/38731463206029-Request-approval-to-keep-your-workflow-running-with-Human-in-the-Loop) |
+
+同一次试点放入正常、重复、需人工核对的三类来件。记录首次成功的时间、重复记录数、审批与故障恢复的用时，再将平台费、模型和接口费、人工维护费用除以核对成功的业务记录数。价目与用量以选定方案为准。 [锦囊匣定价](https://liangyouyiji.com/pricing) · [免注册询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)
+
 ## 安装技能
 
 在支持从 GitHub 导入 Agent Skills 的客户端中导入：
