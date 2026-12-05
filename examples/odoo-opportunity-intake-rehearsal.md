@@ -12,7 +12,7 @@ The guide includes a [sample enquiry](odoo-opportunity-conflict-input.json), the
 
 ## Rehearse in your workspace
 
-1. [Open a Jnbox workspace](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow&utm_source=github&utm_medium=owned_repository&utm_campaign=odoo_enquiry_review) and download the Flow and sample enquiry. Let your agent inspect the files and use `jnbox flow apply --file odoo-opportunity-review.flow.json --dry-run --strict` in that workspace.
+1. [Open a Jnbox workspace](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dodoo-opportunity-review&utm_source=github&utm_medium=owned_repository&utm_campaign=odoo_enquiry_review) and download the Flow and sample enquiry. Let your agent inspect the files and use `jnbox flow apply --file odoo-opportunity-review.flow.json --dry-run --strict` in that workspace.
 2. Save the validated draft with `jnbox flow apply --file odoo-opportunity-review.flow.json --strict`. Use its returned Flow ID with `jnbox flow debug <flowId> --version draft --input @odoo-opportunity-conflict-input.json`. The result should show both source dates and the missing contact email.
 3. Open the draft in the workbench, inspect the comparison node, and decide which fields your reviewer must confirm before the next step.
 
