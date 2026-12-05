@@ -1,0 +1,26 @@
+From: bauma-fixture@example.invalid
+To: simulation@example.invalid
+Subject: Re: [RFQ SIM-2401] Jobsite equipment package
+Message-ID: <bauma-rfq-2@buyer.example>
+In-Reply-To: <bauma-rfq-1@buyer.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1169093660835351458=="
+
+--===============1169093660835351458==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Revision: R2
+Requested kit: drill, pump, mixing station, tooling
+Layout reference: site-layout-r2.txt
+Delivery port: Hai Phong
+
+--===============1169093660835351458==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="site-layout-r2.txt"
+MIME-Version: 1.0
+
+U3ludGhldGljIGF0dGFjaG1lbnQgcjIuIEVuZ2luZWVyaW5nIHJldmlldyByZXF1aXJlZC4K
+
+--===============1169093660835351458==--

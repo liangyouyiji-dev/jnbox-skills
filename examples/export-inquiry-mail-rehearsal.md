@@ -35,3 +35,16 @@
 [下载样例验收结果 JSON](export-inquiry-acceptance-result.json)并对照[合成原邮件](export-inquiry-sample.eml)。本次结果覆盖附件名称和大小。若项目还需要读取附件正文，试做时应拿一份获准使用的文件另行验收。对同一询盘换过 Message-ID 的转发，按项目实际发信方式另试。
 
 [和建站交付团队试做一封询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=owned_repository&utm_campaign=agency_rfq_handoff)
+
+## 展后客户补发图纸时，怎样核对询盘修订
+
+把同一条询盘的两封来信交给 Agent。它通过 jnbox 按邮件里明确写出的询盘号整理每封来信。销售在工作台按询盘号查到两条运行，核对目的港和附件版本，再把成套配置交技术同事确认。
+
+| 合成来信 | 销售核对结果 |
+| --- | --- |
+| [R1 初版询盘](trade-show-rfq-r1.eml) | 同一编号 `SIM-2401` 下收到钻机、泵、搅拌站和钻具的需求，附件 `site-layout-r1.txt`，待补目的港。 |
+| [R2 修订来信](trade-show-rfq-r2.eml) | 同一编号回查到第二条来信，目的港补为 Hai Phong，附件换为 `site-layout-r2.txt`，配置仍交技术同事审核。 |
+
+2026 年 12 月 5 日，以上两封合成邮件经锦囊匣真实入站网关投递，分别产生一条成功运行。两条记录中的原邮件标识、附件名和大小都已回查，向买家发出 0 封邮件。示例以邮件主题中的询盘号关联，销售可分别查阅两个版本的附件记录。
+
+[预约试做一条展后询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=example&utm_campaign=trade_show_rfq_revision)
