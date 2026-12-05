@@ -16,6 +16,10 @@ An agent uses `jnbox` to compare structured request-for-quotation (RFQ) lines wi
 
 The five-row trial uses structured sample lines and a synthetic catalog. It produces a review list with three exceptions. In this trial, an open exception keeps the request in review. This stage has no connector for sending emails, computing a quote or writing to an ERP. Scanned documents, cross-manufacturer matching and ERP integration need their own acceptance checks.
 
+## Try the quotation review in your workspace
+
+[Sign up and open the quotation-review simulation](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_UoopsnubziO95u4ZFcIhSP&utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_self_serve). Install and initialize version 1.0.0, open the entry Flow, and use `{"exercise":"review"}` in debug mode. The workbench shows a draft reply awaiting review and a simulated ticket. This exercise uses a built-in synthetic email and needs no mailbox connection.
+
 ## Try it on one request with us
 
 Start with a redacted RFQ or a synthetic example and a narrow, approved catalog export, such as one manufacturer's line card. We can map your columns and approved aliases, set up intake for the feed you select, and help a salesperson compare the results with the source. During handoff, we show the reviewer where to find the original lines, how to handle an ambiguous part number, and how to pause intake. Once you can repeat the review, we can scope document extraction or the ERP handoff separately using your acceptance criteria.

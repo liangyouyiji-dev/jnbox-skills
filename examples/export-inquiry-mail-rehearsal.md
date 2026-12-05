@@ -24,7 +24,7 @@
 
 ## 换成自己的一封邮件
 
-1. [注册并打开询盘演示](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_UoopsnubziO95u4ZFcIhSP)，先核对样例结果。
+1. [注册后打开「外贸询盘与报价协同（模拟演示）」](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_UoopsnubziO95u4ZFcIhSP&utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_self_serve)。安装并初始化 1.0.0，打开入口 Flow，用 `{"exercise":"review"}` 调试。工作台会显示待审核回复和模拟工单。这个练习使用固定合成邮件，无需接入业务邮箱。
 2. 选一封获准用于试做的询盘，或准备一封脱敏样例。让 Agent 通过 jnbox 为你的流程配置专属入站地址，并约定品名、数量及报价前的必填信息。
 3. 转发样例后，让 Agent 查回运行记录。由业务员核对邮件来源、附件名称、缺项和回复草案，再决定如何回复。
 
