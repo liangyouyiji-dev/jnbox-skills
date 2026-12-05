@@ -1,0 +1,7 @@
+Product: centrifugal ventilation fans
+Quantity: 12 units
+Drawing reference:
+Specification: 380 V / 50 Hz
+Installation position: rooftop equipment room
+Shipping destination:
+Qty: 18 units

@@ -10,6 +10,10 @@
 
 2026 年 12 月 5 日，锦囊匣在官方测试工作区通过正式邮件网关投递这封合成询盘。同一封邮件投递两次，网关分别确认接收，随后用 jnbox 回查到一条成功运行。记录包含邮件标识、附件名称和大小、四项缺失条件和英文草案。试做共发出 0 封回复。此例用固定规则读取正文，并核对了附件元数据。
 
+### 核对一封设备询价
+
+复制[设备询价样例文本](equipment-rfq-sample.txt)，粘贴到[免注册预览](https://liangyouyiji.com/help/email-attachment-automation?utm_source=equipment_rfq_demo&utm_medium=owned_trial&utm_campaign=rfq_pilot#rfq-preview)。两个数量 12 台和 18 台会同时显示为待核对。英文草稿请客户确认数量并补充图纸和收货地，业务员可把确认后的规格带回报价流程。
+
 ## 换成自己的一封邮件
 
 1. [注册并打开询盘演示](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fsolution-market%2Fsolution_UoopsnubziO95u4ZFcIhSP)，先核对样例结果。
