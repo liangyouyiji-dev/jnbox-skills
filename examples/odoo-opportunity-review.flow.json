@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "v1",
+  "kind": "Flow",
+  "mode": "draft",
+  "metadata": {
+    "name": "询盘邮件与附件合成对照待审 20261205",
+    "description": "对照两个来源的测试字段，供首封商机录入前复核。"
+  },
+  "spec": {
+    "timeZone": "Asia/Shanghai",
+    "graph": {
+      "nodes": [
+        {
+          "id": "node_input",
+          "type": "start",
+          "name": "读取合成询盘",
+          "endpoint": {
+            "kind": "sync"
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": "string"
+              },
+              "attachmentName": {
+                "type": "string"
+              },
+              "emailText": {
+                "type": "string"
+              },
+              "document": {
+                "type": "object",
+                "properties": {
+                  "requestReference": {
+                    "type": "string"
+                  },
+                  "customerName": {
+                    "type": "string"
+                  },
+                  "contactEmail": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "dueDate": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requestReference",
+                  "customerName",
+                  "contactEmail",
+                  "projectName",
+                  "dueDate"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "messageId",
+              "attachmentName",
+              "emailText",
+              "document"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "node_compare",
+          "type": "call",
+          "name": "对照邮件和附件字段",
+          "endpoint": {
+            "actionId": "act_e4be1f4074fe11f18a5a63dc241e2b7d",
+            "connectorId": "conn_CeoRGkPjzwyj7bUNb6t2hQ",
+            "kind": "action",
+            "tenantId": "tn_official0000",
+            "version": "v1"
+          },
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": "string"
+              },
+              "attachmentName": {
+                "type": "string"
+              },
+              "emailText": {
+                "type": "string"
+              },
+              "document": {
+                "type": "object",
+                "properties": {
+                  "requestReference": {
+                    "type": "string"
+                  },
+                  "customerName": {
+                    "type": "string"
+                  },
+                  "contactEmail": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "dueDate": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requestReference",
+                  "customerName",
+                  "contactEmail",
+                  "projectName",
+                  "dueDate"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "messageId",
+              "attachmentName",
+              "emailText",
+              "document"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "sourceMessageId": {
+                "type": "string"
+              },
+              "attachmentName": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "candidate": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "status",
+                    "candidate",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourceMessageId",
+              "attachmentName",
+              "fields",
+              "issues",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "code": "from datetime import date\n\n\nFIELDS = {\n    'requestReference': 'request reference',\n    'customerName': 'customer',\n    'contactEmail': 'contact email',\n    'projectName': 'project',\n    'dueDate': 'due date',\n}\nEMAIL_FIELDS = {label: name for name, label in FIELDS.items()}\n\n\ndef valid_date(value):\n    try:\n        return date.fromisoformat(value).isoformat() == value\n    except ValueError:\n        return False\n\n\ndef review(messageId, attachmentName, emailText, document):\n    mail_values = {field: [] for field in FIELDS}\n    for line in emailText.splitlines():\n        label, colon, value = line.partition(':')\n        field = EMAIL_FIELDS.get(label.strip().lower())\n        if colon and field and value.strip():\n            mail_values[field].append(value.strip())\n\n    records = []\n    issues = []\n    if not messageId.strip():\n        issues.append('source_message_missing')\n    if not attachmentName.strip():\n        issues.append('source_attachment_missing')\n\n    for field in FIELDS:\n        attachment_value = document[field].strip()\n        evidence = [{'source': 'email', 'value': value} for value in mail_values[field]]\n        if attachment_value:\n            evidence.append({'source': 'attachment', 'value': attachment_value})\n        candidates = list(dict.fromkeys(item['value'] for item in evidence))\n        if not candidates:\n            outcome = 'missing'\n        elif len(candidates) > 1:\n            outcome = 'conflict'\n        elif field == 'dueDate' and not valid_date(candidates[0]):\n            outcome = 'invalid_date'\n        else:\n            outcome = 'matched' if len({item['source'] for item in evidence}) == 2 else 'one_source'\n        if outcome in ('missing', 'conflict', 'invalid_date'):\n            issues.append(f'{field}.{outcome}')\n        records.append({\n            'field': field,\n            'status': outcome,\n            'candidate': candidates[0] if outcome in ('matched', 'one_source') else '',\n            'evidence': evidence,\n        })\n\n    return {\n        'sourceMessageId': messageId,\n        'attachmentName': attachmentName,\n        'fields': records,\n        'issues': issues,\n        'status': 'NEEDS_REVIEW' if issues else 'READY_FOR_REVIEW',\n    }\n\ncode_context.output = review(**code_context.input)\n",
+            "language": "python",
+            "runtime": "python3.10",
+            "executionContext": "flowNode",
+            "params": [
+              {
+                "key": "messageId"
+              },
+              {
+                "key": "attachmentName"
+              },
+              {
+                "key": "emailText"
+              },
+              {
+                "key": "document"
+              }
+            ]
+          }
+        },
+        {
+          "id": "node_end",
+          "type": "end",
+          "name": "输出商机待审清单",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "sourceMessageId": {
+                "type": "string"
+              },
+              "attachmentName": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "candidate": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "status",
+                    "candidate",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourceMessageId",
+              "attachmentName",
+              "fields",
+              "issues",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge_input_compare",
+          "from": "node_input",
+          "to": "node_compare"
+        },
+        {
+          "id": "edge_compare_end",
+          "from": "node_compare",
+          "to": "node_end"
+        }
+      ]
+    },
+    "bindings": {
+      "byNodeId": {
+        "node_compare": [
+          {
+            "target": "$.messageId",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.messageId"
+            }
+          },
+          {
+            "target": "$.attachmentName",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.attachmentName"
+            }
+          },
+          {
+            "target": "$.emailText",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.emailText"
+            }
+          },
+          {
+            "target": "$.document",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_input.output.document"
+            }
+          }
+        ],
+        "node_end": [
+          {
+            "target": "$",
+            "source": {
+              "kind": "reference",
+              "path": "$.nodes.node_compare.output"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

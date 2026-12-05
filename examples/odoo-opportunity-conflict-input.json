@@ -1,0 +1,12 @@
+{
+  "messageId": "<synthetic-rfq-17@example.invalid>",
+  "attachmentName": "synthetic-project-intake.json",
+  "emailText": "Request reference: SYN-RFQ-017\nCustomer: Sample Customer\nDue date: 2026-12-18",
+  "document": {
+    "requestReference": "SYN-RFQ-017",
+    "customerName": "Sample Customer",
+    "contactEmail": "",
+    "projectName": "Synthetic Warehouse Fit-Out",
+    "dueDate": "2026-12-19"
+  }
+}

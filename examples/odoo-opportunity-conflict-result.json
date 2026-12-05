@@ -1,0 +1,73 @@
+{
+  "attachmentName": "synthetic-project-intake.json",
+  "fields": [
+    {
+      "candidate": "SYN-RFQ-017",
+      "evidence": [
+        {
+          "source": "email",
+          "value": "SYN-RFQ-017"
+        },
+        {
+          "source": "attachment",
+          "value": "SYN-RFQ-017"
+        }
+      ],
+      "field": "requestReference",
+      "status": "matched"
+    },
+    {
+      "candidate": "Sample Customer",
+      "evidence": [
+        {
+          "source": "email",
+          "value": "Sample Customer"
+        },
+        {
+          "source": "attachment",
+          "value": "Sample Customer"
+        }
+      ],
+      "field": "customerName",
+      "status": "matched"
+    },
+    {
+      "candidate": "",
+      "evidence": [],
+      "field": "contactEmail",
+      "status": "missing"
+    },
+    {
+      "candidate": "Synthetic Warehouse Fit-Out",
+      "evidence": [
+        {
+          "source": "attachment",
+          "value": "Synthetic Warehouse Fit-Out"
+        }
+      ],
+      "field": "projectName",
+      "status": "one_source"
+    },
+    {
+      "candidate": "",
+      "evidence": [
+        {
+          "source": "email",
+          "value": "2026-12-18"
+        },
+        {
+          "source": "attachment",
+          "value": "2026-12-19"
+        }
+      ],
+      "field": "dueDate",
+      "status": "conflict"
+    }
+  ],
+  "issues": [
+    "contactEmail.missing",
+    "dueDate.conflict"
+  ],
+  "sourceMessageId": "<synthetic-rfq-17@example.invalid>",
+  "status": "NEEDS_REVIEW"
+}
