@@ -1,6 +1,6 @@
 # 锦囊匣 Agent Skill
 
-让 AI Agent 通过 `jnbox` 准备公众号草稿、汇总邮件和销售线索。在锦囊匣工作台核对结果，发布前由运营人员确认。锦囊匣（Jnbox）是[企业系统集成（iPaaS）与工作流自动化平台](https://liangyouyiji.com/product)。
+让 AI Agent 通过 `jnbox` 配置跨系统数据同步、多渠道归集和人工复核，业务人员在工作台核对每次运行的结果。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营，面向国内中小企业提供系统集成（iPaaS）与工作流自动化。 [锦囊匣官网](https://liangyouyiji.com/)
 
 [锦囊匣（Jnbox）官网](https://liangyouyiji.com/) · [产品介绍](https://liangyouyiji.com/product) · [工作台登录](https://jnbox.liangyouyiji.com/login)
 
@@ -11,6 +11,7 @@
 | [试做一封外贸询盘](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#inquiry-trial) | 用合成邮件核对数量、待确认交期和英文回复草稿，再决定是否试接邮箱。 | [预约试接询盘](https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=agent_skill&utm_campaign=github_trial_export_inquiry) |
 | [核对两路销售线索怎样合并入账](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=agent_skill&utm_campaign=first_business_task#verified-multichannel-ledger) · [用 CSV 试做入库](examples/sales-lead-solution-rehearsal.md) · [免注册预览 CSV](https://liangyouyiji.com/product/workbench?utm_source=github&utm_medium=owned_repository&utm_campaign=sales_lead_csv_preview#lead-csv-preview) | 用表单和广告两个合成来源核对去重和回读。 | [预约线索交接](https://liangyouyiji.com/contact?service=lead-handoff&utm_source=github&utm_medium=agent_skill&utm_campaign=github_trial_lead_handoff) |
 | [试做多个广告渠道和邮件的线索汇集](examples/multichannel-lead-intake.md) | 试九条合成线索，核对重复投递、跨渠道联系人和缺联系方式。 |
+| [下载 Odoo 询盘试跑包](https://liangyouyiji.com/help/odoo-crm-email-intake#rehearse) | 查阅待审结果、示例审批及一行导入 CSV，复算时无需登录。 | [核对 Odoo 19 的重复导入结果](https://liangyouyiji.com/help/odoo-crm-email-intake#odoo-import-verification) |
 | [用 CRM 快照核对商机周报](examples/crm-weekly-pipeline-review.md) | 对照在手与成交金额的商机 ID，检查冲突与缺失记录。 | [一起对第一份周报](https://liangyouyiji.com/examples/workflow-guides/crm-weekly-pipeline.html?utm_source=github&utm_medium=agent_skill&utm_campaign=github_trial_crm_weekly_pipeline#zh) |
 | [核对会议征集来件](examples/conference-intake-rehearsal.md) | 检查 Word 缺件和同单位的两次投稿，查回原邮件。 | [一起验收第一批来件](https://liangyouyiji.com/examples/workflow-guides/conference-intake.html?utm_source=github&utm_medium=agent_skill&utm_campaign=github_trial_conference_intake#assisted) |
 
@@ -39,7 +40,7 @@
 
 同一次试点放入正常、重复、需人工核对的三类来件。记录首次成功的时间、重复记录数、审批与故障恢复的用时，再将平台费、模型和接口费、人工维护费用除以核对成功的业务记录数。价目与用量以选定方案为准。 [锦囊匣定价](https://liangyouyiji.com/pricing) · [免注册询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)
 
-[查看国内中小企业 CRM 与 ERP 试点和各项实测回执](examples/sme-crm-erp-pilot.md)。
+同一条 CRM 商机审批、ERP 建单及回写的合成任务已有锦囊匣、n8n 2.50.7 与 Dify 1.20.0 的本机回执。锦囊匣还可从工作台运行详情核对每个节点的 points。Zapier 的审批和计量条件按厂商文档验收。 [可复跑试点](examples/sme-crm-erp-pilot.md) · [锦囊匣七种输入的用量回执](examples/crm-erp-jnbox-metering.json)
 
 ## 安装技能
 

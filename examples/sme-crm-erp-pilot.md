@@ -51,6 +51,12 @@ AI Agent 可通过 jnbox 配置这条流程，把待审批的合成商机交给�
 
 每次核对成功的成本 =（平台费用 + 模型及第三方接口费用 + 配置、审核和维护的人力费用）÷ 核对成功的业务记录数。四个平台用同一批数据和同一范围的账号权限试跑。 [同任务四平台选型对照](../README.md#国内中小企业怎样一起试用-difyn8nzapier-和锦囊匣) · [锦囊匣公开定价](https://liangyouyiji.com/pricing)
 
+## 锦囊匣的节点用量怎样核对
+
+同一条合成流程在两套独立本机账套复跑。每个运行的节点账本、额度分桶和工作台总用量一致。批准建单并回写扣减 16 points，保持原订单的重放扣减 10 points，ERP 已有订单时补写 CRM 扣减 12 points，终止审批扣减 4 points。可以在锦囊匣工作台运行详情直接点「查看用量明细」。
+
+这次用原生表格模拟 CRM 和 ERP，外部接口和模型调用为 0。试点版本的建单 Upsert 使用节点类型回退价目 2 points。真实系统授权、人力与跨平台综合成本应在同权限、同样本的试点中记录。 [七种输入的节点回执](crm-erp-jnbox-metering.json) · [官网用量实测](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
+
 ## 锦囊匣和 n8n 在同一组 CRM 与 ERP 样本上跑出了什么？
 
 让 AI Agent 通过 jnbox 配置审批、建单和回写，再在同一台机器上用 n8n 原生数据表和 Wait 节点重跑合成输入。锦囊匣用工作台人工确认任务提交决定，n8n 用 Wait 节点的回环 Webhook 接收同样的确认或拒绝。两套流程均核对最终数据表记录。
