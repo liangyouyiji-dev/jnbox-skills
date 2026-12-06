@@ -43,5 +43,12 @@
       "matchingOrders": 0,
       "crmOrderNumber": "CRM-KEEP-EXISTING"
     }
-  ]
+  ],
+  "verifiedRunReceiptMessages": {
+    "new_order": "已建单并回写原商机。",
+    "already_in_sync": "已核对 CRM 和 ERP，保留原订单及商机。",
+    "resume_writeback": "已用原 ERP 订单补写 CRM。",
+    "existing_order_conflict": "原商机已有订单号。请核对 ERP 订单与 CRM 关联，保留现有记录。",
+    "missing_crm_record": "商机键缺失或重复。请核对 CRM 的商机键。"
+  }
 }
