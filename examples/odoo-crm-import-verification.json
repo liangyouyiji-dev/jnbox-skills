@@ -1,0 +1,38 @@
+{
+  "testedOn": "2026-12-06",
+  "product": "锦囊匣（Jnbox）",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "scope": "锦囊匣已公开的合成来件及复核表，经人工确认示例生成 CSV，在本机 Odoo 社区版与隔离 PostgreSQL 导入。使用 Odoo 原生导入模块。",
+  "odooVersion": "19.0",
+  "odooSourceCommit": "b6b4bd82d4ea5969f6f999cf36112a5881c20635",
+  "sourceReviewCommit": "691c7ebc9a9dc5041822c3b70200a05485ae6ddc",
+  "csvSha256": "348fd510cf20f7eb45cec910dd33ebdc78676b0725eb8aeb058b56550de5571e",
+  "model": "crm.lead",
+  "sample": "SYN-RFQ-017",
+  "approvedValueMapping": {
+    "contactEmail": "Email",
+    "bidDeadline": "Notes"
+  },
+  "fieldsExplicitlyImported": [
+    "id",
+    "name",
+    "type",
+    "partner_name",
+    "email_from",
+    "description"
+  ],
+  "previewMatchedAllColumns": true,
+  "operations": {
+    "testImportCreatedRows": 0,
+    "firstImportRows": 1,
+    "rowsAfterReplay": 1,
+    "stableRecordOnReplay": true,
+    "independentReadbackPassed": true
+  },
+  "salesForecastUnchangedOnReplay": [
+    "date_deadline",
+    "expected_revenue"
+  ],
+  "mismatchedApprovalDigestRejected": true,
+  "remoteProviderCalls": 0
+}
