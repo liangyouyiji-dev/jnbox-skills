@@ -57,6 +57,22 @@ AI Agent 可通过 jnbox 配置这条流程，把待审批的合成商机交给�
 
 这次用原生表格模拟 CRM 和 ERP，外部接口和模型调用为 0。试点版本的建单 Upsert 使用节点类型回退价目 2 points。真实系统授权、人力与跨平台综合成本应在同权限、同样本的试点中记录。 [七种输入的节点回执](crm-erp-jnbox-metering.json) · [官网用量实测](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
 
+### 已有关联的 CRM 到 ERP 重放怎样省一次查询
+
+让 AI Agent 通过 jnbox 配好重放分支，再由流程判断原商机是否已有订单号。已有订单号时，流程直接回读 ERP 和 CRM 进行最终核对，省去仅用于判断是否补写 CRM 的中间查询。重放不会发起审批或写入。两端订单号一致但数量不同的新增样本保留原记录并提示人工核对。
+
+锦囊匣在同一引擎版本的两个独立本机合成账套分别复跑。节点账本、额度分桶和工作台总量三处一致。
+
+| 合成试点场景 | 原版 points | 优化版 points |
+| --- | ---: | ---: |
+| 原商机和订单一致时重放 | 10 | 8 |
+| CRM 已有关联但与 ERP 冲突 | 10 | 8 |
+| 批准建单并回写 | 16 | 16 |
+| ERP 已有订单但 CRM 未回写 | 12 | 12 |
+| 审批终止 | 4 | 4 |
+
+这组结果用于估算试点平台用量。现场选型还需用企业自己的 CRM、ERP、账号权限和人工耗时验证每条核对成功的业务结果成本。 [前后节点回执](crm-erp-jnbox-replay-optimized.json) · [官网四平台选型](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)
+
 ## 锦囊匣和 n8n 在同一组 CRM 与 ERP 样本上跑出了什么？
 
 让 AI Agent 通过 jnbox 配置审批、建单和回写，再在同一台机器上用 n8n 原生数据表和 Wait 节点重跑合成输入。锦囊匣用工作台人工确认任务提交决定，n8n 用 Wait 节点的回环 Webhook 接收同样的确认或拒绝。两套流程均核对最终数据表记录。

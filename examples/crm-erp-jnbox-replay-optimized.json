@@ -1,0 +1,1240 @@
+{
+  "platform": "锦囊匣（Jnbox）",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "observedOn": "2026-12-06T12:04:25+08:00",
+  "scenario": "已有 CRM 订单号的商机重放与双侧回读",
+  "environment": "本机独立 MySQL 和 Redis，CRM 与 ERP 使用合成原生数据表；使用正式运行和结算入口。",
+  "coreSourceCommit": "c4375bf01f34653ff3ce444494a7573cac8a11f6",
+  "baselineRuns": 2,
+  "optimizedRuns": 2,
+  "thirdPartyProviderCalls": 0,
+  "modelCalls": 0,
+  "customerCashCharged": false,
+  "baselineEvidence": "https://liangyouyiji.com/examples/crm-erp-metering.json",
+  "route": {
+    "id": "edge_order_state_verify_order",
+    "beforeFormula": "AND(ref(\"$.nodes.find_order.output.Body.success\"), EQUALS(ref(\"$.nodes.find_order.output.Body.totalCount\"), 1))",
+    "afterFormula": "AND(ref(\"$.nodes.find_order.output.Body.success\"), EQUALS(ref(\"$.nodes.find_order.output.Body.totalCount\"), 1), IS_EMPTY(JSON_PATH(ref(\"$.nodes.read_crm.output.Body\"), \"$.list[0].cells.__crm_订单编号__\")))",
+    "beforeTemplateSha256": "dcd33b7b5368e8f375b1668c89d835bfbcc090b03b3976936b55a4e581ad6aff",
+    "afterTemplateSha256": "be135ff4e68baa460809adb4eb79923804ec815ae82f15d64deeedd232932f0a"
+  },
+  "verification": {
+    "replayNoApprovalOrWrites": true,
+    "replayRereadErpAndCrmAfterRouting": true,
+    "existingCrmAndErpRecordsRemain": true,
+    "quantityMismatchPreservesRecordsAndRequestsManualReview": true
+  },
+  "observations": {
+    "approveAndCreate": {
+      "before": {
+        "status": "success",
+        "points": 16,
+        "bucketPoints": 16,
+        "workbenchTotalFp": 16,
+        "nodes": [
+          {
+            "node_id": "approve",
+            "built_in_type": "humanConfirm",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_crm",
+            "built_in_type": "dtUpdateRecord",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_order",
+            "built_in_type": "tableUpsert",
+            "price_source": "nodeClass",
+            "price_warning": "missing_built_in_price",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 16,
+        "bucketPoints": 16,
+        "workbenchTotalFp": 16,
+        "nodes": [
+          {
+            "node_id": "approve",
+            "built_in_type": "humanConfirm",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_crm",
+            "built_in_type": "dtUpdateRecord",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_order",
+            "built_in_type": "tableUpsert",
+            "price_source": "nodeClass",
+            "price_warning": "missing_built_in_price",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "replaySameRecord": {
+      "before": {
+        "status": "success",
+        "points": 10,
+        "bucketPoints": 10,
+        "workbenchTotalFp": 10,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "repairWriteback": {
+      "before": {
+        "status": "success",
+        "points": 12,
+        "bucketPoints": 12,
+        "workbenchTotalFp": 12,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_crm",
+            "built_in_type": "dtUpdateRecord",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 12,
+        "bucketPoints": 12,
+        "workbenchTotalFp": 12,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "write_crm",
+            "built_in_type": "dtUpdateRecord",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "preserveConflict": {
+      "before": {
+        "status": "success",
+        "points": 10,
+        "bucketPoints": 10,
+        "workbenchTotalFp": 10,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "preserveCrmReference": {
+      "before": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "preserveQuantityMismatch": {
+      "before": null,
+      "after": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "missingCrmRecord": {
+      "before": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "success",
+        "points": 8,
+        "bucketPoints": 8,
+        "workbenchTotalFp": 8,
+        "nodes": [
+          {
+            "node_id": "end",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_final_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "verify_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    },
+    "terminateBeforeWrite": {
+      "before": {
+        "status": "terminated",
+        "points": 4,
+        "bucketPoints": 4,
+        "workbenchTotalFp": 4,
+        "nodes": [
+          {
+            "node_id": "approve",
+            "built_in_type": "humanConfirm",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      },
+      "after": {
+        "status": "terminated",
+        "points": 4,
+        "bucketPoints": 4,
+        "workbenchTotalFp": 4,
+        "nodes": [
+          {
+            "node_id": "approve",
+            "built_in_type": "humanConfirm",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "find_order",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "read_crm",
+            "built_in_type": "dtListRecords",
+            "price_source": "builtInType",
+            "list_price": 2,
+            "points": 2,
+            "paid_points": 2,
+            "granted_points": 0,
+            "charge_role": "CHARGED",
+            "run_intent": "MANUAL_RUN"
+          },
+          {
+            "node_id": "start",
+            "price_source": "nodeClass",
+            "list_price": 0,
+            "points": 0,
+            "paid_points": 0,
+            "granted_points": 0,
+            "charge_role": "FREE",
+            "run_intent": "MANUAL_RUN"
+          }
+        ]
+      }
+    }
+  }
+}
