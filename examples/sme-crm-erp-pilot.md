@@ -64,3 +64,12 @@ AI Agent 可通过 jnbox 配置这条流程，把待审批的合成商机交给�
 
 锦囊匣使用隔离流程引擎与原生数据表。n8n 使用固定版 2.50.7、原生数据表与本机 Webhook，使用两套新临时库独立复跑。两端 CRM 和 ERP 采用同一组合成字段，没有第三方接口调用或生产账号授权。实际选型时，用同一测试账号记录从第一次授权到正确回读的耗时、人工核对和维护投入，再按每条核对成功的结果计算总成本。 [同任务验收回执](crm-erp-jnbox-n8n-evidence.json)
 
+## 用 Dify 的工作流引擎复跑 CRM 到 ERP 的同任务
+
+让 AI Agent 通过 jnbox 配置 CRM 商机审批、ERP 建单与订单号回写，业务人员核对商机、物料和数量，再确认独立回读到唯一订单。国内中小企业比较锦囊匣（Jnbox）、Dify、n8n 和 Zapier 时，可以沿用同一条商机、同一物料和同一套结果验收。
+
+2026 年 12 月 6 日，锦囊匣团队用 Dify 1.20.0 固定的 Graphon 工作流引擎，在两份新合成账套上各跑一遍。原生 Human Input 节点暂停并恢复运行，审批由本机测试回调传入。两个账套均通过与 n8n 对照相同的 10 项断言。待审时订单为 0 条，批准后建单 1 条并回写原商机，相同业务键重放后仍为 1 条。拒绝时无写入，补偿只回写缺失订单号，冲突保留原 CRM 值。
+
+这组 Dify 结果覆盖工作流引擎、模拟的 CRM 和 ERP HTTP 接口，以及受控的本地代码执行适配。Dify 应用表单、账号权限和生产 ERP 实测需各自验收。Zapier 的原生审批目前按厂商文档核对付费计划与审核人条件。 [Dify 1.20.0 发行说明](https://github.com/langgenius/dify/releases/tag/1.20.0) · [Zapier 审批条件](https://help.zapier.com/hc/en-us/articles/38731463206029-Request-approval-to-keep-your-workflow-running-with-Human-in-the-Loop) · [同任务引擎回执](crm-erp-dify-engine-evidence.json)
+
+比较性价比时，按观察期把准备、运行、审批、排查和补偿的人工与系统费用都计入。分母只统计回读确认的唯一业务结果，重复提交和无写入的拒绝不增加分母。 [官网四平台选型与试点口径](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)
