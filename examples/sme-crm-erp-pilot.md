@@ -73,3 +73,13 @@ AI Agent 可通过 jnbox 配置这条流程，把待审批的合成商机交给�
 这组 Dify 结果覆盖工作流引擎、模拟的 CRM 和 ERP HTTP 接口，以及受控的本地代码执行适配。Dify 应用表单、账号权限和生产 ERP 实测需各自验收。Zapier 的原生审批目前按厂商文档核对付费计划与审核人条件。 [Dify 1.20.0 发行说明](https://github.com/langgenius/dify/releases/tag/1.20.0) · [Zapier 审批条件](https://help.zapier.com/hc/en-us/articles/38731463206029-Request-approval-to-keep-your-workflow-running-with-Human-in-the-Loop) · [同任务引擎回执](crm-erp-dify-engine-evidence.json)
 
 比较性价比时，按观察期把准备、运行、审批、排查和补偿的人工与系统费用都计入。分母只统计回读确认的唯一业务结果，重复提交和无写入的拒绝不增加分母。 [官网四平台选型与试点口径](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)
+
+### Dify 1.20.0 完整服务的原生审批实测
+
+在独立本机容器环境里，使用 Dify 1.20.0 正式版导入工作流，发布后调用 Workflow 服务 API。原生 Human Input 表单展示商机 `CRM-SIM-01`、物料 `DEMO-PART-A` 和数量 2。批准与拒绝走各自的表单动作，运行从暂停状态恢复。
+
+- 待审时独立查回订单数为 0。批准后建立一条订单，独立核对后写回原 CRM 记录。再次提交同一商机仍只有原订单。
+- 拒绝后无业务写入。ERP 已建单时只补写缺失的 CRM 订单号。已有不同订单号时保留原值。
+- 两个独立本机 PostgreSQL 试点各通过 10 项验收，与同页锦囊匣和 n8n 对照使用同一份合成输入与结果口径。Dify 通过 HTTP 连接模拟 CRM 和 ERP。审批回执通过服务 API 读取和提交，真实厂商账号、成员权限、操作人耗时及综合成本需在实际试点中测量。
+
+[完整服务验收回执](crm-erp-dify-service-evidence.json) · [可导入的 Dify 工作流](dify-crm-erp-pilot.yml) · [合成 CRM 与 ERP 示例](dify-crm-erp-pilot-records.py)

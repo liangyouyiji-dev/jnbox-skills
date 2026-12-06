@@ -1,0 +1,33 @@
+{
+  "testedOn": "2026-12-06",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "sample": {
+    "dealKey": "CRM-SIM-01",
+    "sku": "DEMO-PART-A",
+    "quantity": 2,
+    "orderNumber": "SIM-SO-CRM-SIM-01",
+    "orderCountAfterReplay": 1
+  },
+  "n8nAndJnboxEvidence": "https://github.com/liangyouyiji-dev/jnbox-skills/blob/f0621a6d547d15f271ea3051e3ff8c8794819e2b/examples/crm-erp-jnbox-n8n-evidence.json",
+  "difyEngineEvidence": "https://github.com/liangyouyiji-dev/jnbox-skills/blob/f6e4cdf295c5faeab566a3d4a5939c1cc69042b1/examples/crm-erp-dify-engine-evidence.json",
+  "difyService": {
+    "version": "1.20.0",
+    "imageDigest": "sha256:47fc91cd316f4926b80b7b753b4d0eb975856be8daa2ef61ffeb2959c4629a4a",
+    "scope": "Dify service API, local container deployment, synthetic CRM/ERP over HTTP",
+    "nativeHumanInputServiceApi": true,
+    "independentFreshPostgresRuns": 2,
+    "externalBusinessProviderCalls": 0,
+    "cases": {
+      "missing_source_stops": true,
+      "pending_zero_orders": true,
+      "approval_preview_has_deal_sku_quantity": true,
+      "approved_order_readback": true,
+      "crm_same_row_writeback": true,
+      "replay_preserves_crm_and_erp_rows": true,
+      "declined_preserves_crm_and_erp_rows": true,
+      "partial_success_repairs_only_crm": true,
+      "conflicting_crm_order_preserved": true,
+      "crm_link_blocks_new_order": true
+    }
+  }
+}

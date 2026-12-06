@@ -1,0 +1,720 @@
+{
+  "kind": "app",
+  "version": "0.7.0",
+  "dependencies": [],
+  "app": {
+    "name": "CRM 到 ERP 合成试点",
+    "mode": "workflow",
+    "description": "同一组人工审批与回写验收"
+  },
+  "workflow": {
+    "conversation_variables": [],
+    "environment_variables": [],
+    "features": {},
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "type": "custom",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "type": "start",
+            "title": "输入 CRM 商机编号",
+            "desc": "",
+            "variables": [
+              {
+                "variable": "deal",
+                "label": "商机编号",
+                "type": "text-input",
+                "required": true,
+                "max_length": 32
+              }
+            ]
+          }
+        },
+        {
+          "id": "read",
+          "type": "custom",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "data": {
+            "type": "http-request",
+            "title": "读取商机和已有订单",
+            "desc": "",
+            "method": "get",
+            "url": "http://pilot-records:8199/deal?deal={{#start.deal#}}",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "headers": "",
+            "params": "",
+            "body": {
+              "type": "none",
+              "data": []
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 10,
+              "write": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 0
+            }
+          }
+        },
+        {
+          "id": "inspect",
+          "type": "custom",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "data": {
+            "type": "code",
+            "title": "核对原商机和订单关联",
+            "desc": "",
+            "code_language": "python3",
+            "code": "import json\n\ndef main(body: str):\n    records = json.loads(body)\n    crm = records[\"crm\"]\n    erp = records[\"erp\"]\n    crm_order = crm[\"order_no\"] if crm else None\n    erp_order = erp[\"order_no\"] if erp else None\n    if crm is None:\n        route = \"invalid_source\"\n    elif erp_order:\n        if not crm_order:\n            route = \"recovered\"\n        elif crm_order == erp_order:\n            route = \"duplicate\"\n        else:\n            route = \"crm_conflict\"\n    elif crm_order:\n        route = \"unmatched_crm_order\"\n    else:\n        route = \"approval_required\"\n    return {\n        \"route\": route,\n        \"deal\": crm[\"deal\"] if crm else \"\",\n        \"sku\": crm[\"sku\"] if crm else \"\",\n        \"qty\": crm[\"qty\"] if crm else 0,\n        \"order_no\": erp_order or \"\",\n    }\n",
+            "variables": [
+              {
+                "variable": "body",
+                "value_selector": [
+                  "read",
+                  "body"
+                ]
+              }
+            ],
+            "outputs": {
+              "route": {
+                "type": "string",
+                "children": null
+              },
+              "deal": {
+                "type": "string",
+                "children": null
+              },
+              "sku": {
+                "type": "string",
+                "children": null
+              },
+              "qty": {
+                "type": "number",
+                "children": null
+              },
+              "order_no": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "route",
+          "type": "custom",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "data": {
+            "type": "if-else",
+            "title": "选择处理路径",
+            "desc": "",
+            "cases": [
+              {
+                "case_id": "approval_required",
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "id": "approval_required",
+                    "variable_selector": [
+                      "inspect",
+                      "route"
+                    ],
+                    "comparison_operator": "is",
+                    "value": "approval_required",
+                    "varType": "string"
+                  }
+                ]
+              },
+              {
+                "case_id": "recovered",
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "id": "recovered",
+                    "variable_selector": [
+                      "inspect",
+                      "route"
+                    ],
+                    "comparison_operator": "is",
+                    "value": "recovered",
+                    "varType": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "held",
+          "type": "custom",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "data": {
+            "type": "end",
+            "title": "返回未写入的处理结果",
+            "desc": "",
+            "outputs": [
+              {
+                "variable": "status",
+                "value_selector": [
+                  "inspect",
+                  "route"
+                ]
+              },
+              {
+                "variable": "orderNumber",
+                "value_selector": [
+                  "inspect",
+                  "order_no"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "approval",
+          "type": "custom",
+          "position": {
+            "x": 1400,
+            "y": 0
+          },
+          "data": {
+            "type": "human-input",
+            "title": "销售确认商机、物料与数量",
+            "desc": "",
+            "version": "1",
+            "form_content": "商机 {{#inspect.deal#}}\n\n物料 {{#inspect.sku#}}\n\n数量 {{#inspect.qty#}}",
+            "inputs": [],
+            "user_actions": [
+              {
+                "id": "approved",
+                "title": "批准建单"
+              },
+              {
+                "id": "declined",
+                "title": "拒绝"
+              }
+            ],
+            "delivery_methods": [
+              {
+                "enabled": true,
+                "type": "webapp",
+                "config": {}
+              }
+            ],
+            "timeout": 1,
+            "timeout_unit": "hour"
+          }
+        },
+        {
+          "id": "reject_status",
+          "type": "custom",
+          "position": {
+            "x": 0,
+            "y": 180
+          },
+          "data": {
+            "type": "code",
+            "title": "记录审批拒绝",
+            "desc": "",
+            "code_language": "python3",
+            "code": "def main():\n    return {\"status\": \"declined\"}",
+            "variables": [],
+            "outputs": {
+              "status": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "rejected",
+          "type": "custom",
+          "position": {
+            "x": 280,
+            "y": 180
+          },
+          "data": {
+            "type": "end",
+            "title": "拒绝后结束",
+            "desc": "",
+            "outputs": [
+              {
+                "variable": "status",
+                "value_selector": [
+                  "reject_status",
+                  "status"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "type": "custom",
+          "position": {
+            "x": 560,
+            "y": 180
+          },
+          "data": {
+            "type": "http-request",
+            "title": "按业务键创建 ERP 订单",
+            "desc": "",
+            "method": "post",
+            "url": "http://pilot-records:8199/erp/order?deal={{#start.deal#}}",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "headers": "",
+            "params": "",
+            "body": {
+              "type": "json",
+              "data": [
+                {
+                  "id": "payload",
+                  "key": "",
+                  "type": "text",
+                  "value": "{\"sku\":\"{{#inspect.sku#}}\",\"qty\":{{#inspect.qty#}}}"
+                }
+              ]
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 10,
+              "write": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 0
+            }
+          }
+        },
+        {
+          "id": "readback",
+          "type": "custom",
+          "position": {
+            "x": 840,
+            "y": 180
+          },
+          "data": {
+            "type": "http-request",
+            "title": "独立查回 ERP 订单",
+            "desc": "",
+            "method": "get",
+            "url": "http://pilot-records:8199/deal?deal={{#start.deal#}}",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "headers": "",
+            "params": "",
+            "body": {
+              "type": "none",
+              "data": []
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 10,
+              "write": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 0
+            }
+          }
+        },
+        {
+          "id": "verify",
+          "type": "custom",
+          "position": {
+            "x": 1120,
+            "y": 180
+          },
+          "data": {
+            "type": "code",
+            "title": "核对回读订单",
+            "desc": "",
+            "code_language": "python3",
+            "code": "import json\n\ndef main(body: str, deal: str, sku: str, qty: int):\n    order = json.loads(body)[\"erp\"]\n    if not order or (order[\"deal\"], order[\"sku\"], order[\"qty\"]) != (deal, sku, qty):\n        raise ValueError(\"ERP readback did not match the reviewed input\")\n    return {\"order_no\": order[\"order_no\"]}\n",
+            "variables": [
+              {
+                "variable": "body",
+                "value_selector": [
+                  "readback",
+                  "body"
+                ]
+              },
+              {
+                "variable": "deal",
+                "value_selector": [
+                  "inspect",
+                  "deal"
+                ]
+              },
+              {
+                "variable": "sku",
+                "value_selector": [
+                  "inspect",
+                  "sku"
+                ]
+              },
+              {
+                "variable": "qty",
+                "value_selector": [
+                  "inspect",
+                  "qty"
+                ]
+              }
+            ],
+            "outputs": {
+              "order_no": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "write",
+          "type": "custom",
+          "position": {
+            "x": 1400,
+            "y": 180
+          },
+          "data": {
+            "type": "http-request",
+            "title": "回写原商机",
+            "desc": "",
+            "method": "post",
+            "url": "http://pilot-records:8199/crm/order-number?deal={{#start.deal#}}",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "headers": "",
+            "params": "",
+            "body": {
+              "type": "json",
+              "data": [
+                {
+                  "id": "payload",
+                  "key": "",
+                  "type": "text",
+                  "value": "{\"order_no\":\"{{#verify.order_no#}}\"}"
+                }
+              ]
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 10,
+              "write": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 0
+            }
+          }
+        },
+        {
+          "id": "approved",
+          "type": "custom",
+          "position": {
+            "x": 0,
+            "y": 360
+          },
+          "data": {
+            "type": "end",
+            "title": "返回已回读的订单",
+            "desc": "",
+            "outputs": [
+              {
+                "variable": "orderNumber",
+                "value_selector": [
+                  "verify",
+                  "order_no"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "repair",
+          "type": "custom",
+          "position": {
+            "x": 280,
+            "y": 360
+          },
+          "data": {
+            "type": "http-request",
+            "title": "补写原商机订单号",
+            "desc": "",
+            "method": "post",
+            "url": "http://pilot-records:8199/crm/order-number?deal={{#start.deal#}}",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "headers": "",
+            "params": "",
+            "body": {
+              "type": "json",
+              "data": [
+                {
+                  "id": "payload",
+                  "key": "",
+                  "type": "text",
+                  "value": "{\"order_no\":\"{{#inspect.order_no#}}\"}"
+                }
+              ]
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 10,
+              "write": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 0
+            }
+          }
+        },
+        {
+          "id": "repaired",
+          "type": "custom",
+          "position": {
+            "x": 560,
+            "y": 360
+          },
+          "data": {
+            "type": "end",
+            "title": "返回补偿结果",
+            "desc": "",
+            "outputs": [
+              {
+                "variable": "status",
+                "value_selector": [
+                  "inspect",
+                  "route"
+                ]
+              },
+              {
+                "variable": "orderNumber",
+                "value_selector": [
+                  "inspect",
+                  "order_no"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "start-source-read",
+          "source": "start",
+          "target": "read",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "start",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "read-source-inspect",
+          "source": "read",
+          "target": "inspect",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "code"
+          }
+        },
+        {
+          "id": "inspect-source-route",
+          "source": "inspect",
+          "target": "route",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "if-else"
+          }
+        },
+        {
+          "id": "route-approval_required-approval",
+          "source": "route",
+          "target": "approval",
+          "sourceHandle": "approval_required",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "if-else",
+            "targetType": "human-input"
+          }
+        },
+        {
+          "id": "route-recovered-repair",
+          "source": "route",
+          "target": "repair",
+          "sourceHandle": "recovered",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "if-else",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "route-false-held",
+          "source": "route",
+          "target": "held",
+          "sourceHandle": "false",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "if-else",
+            "targetType": "end"
+          }
+        },
+        {
+          "id": "approval-approved-order",
+          "source": "approval",
+          "target": "order",
+          "sourceHandle": "approved",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "human-input",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "approval-declined-reject_status",
+          "source": "approval",
+          "target": "reject_status",
+          "sourceHandle": "declined",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "human-input",
+            "targetType": "code"
+          }
+        },
+        {
+          "id": "reject_status-source-rejected",
+          "source": "reject_status",
+          "target": "rejected",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "end"
+          }
+        },
+        {
+          "id": "order-source-readback",
+          "source": "order",
+          "target": "readback",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "readback-source-verify",
+          "source": "readback",
+          "target": "verify",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "code"
+          }
+        },
+        {
+          "id": "verify-source-write",
+          "source": "verify",
+          "target": "write",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "write-source-approved",
+          "source": "write",
+          "target": "approved",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "end"
+          }
+        },
+        {
+          "id": "repair-source-repaired",
+          "source": "repair",
+          "target": "repaired",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "end"
+          }
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}
