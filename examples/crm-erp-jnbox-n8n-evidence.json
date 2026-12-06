@@ -1,0 +1,36 @@
+{
+  "testedOn": "2026-12-06",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "scope": "同一 Mac 上的合成原生数据表试点。CRM 和 ERP 均为模拟对象。",
+  "externalProviderCalls": 0,
+  "sample": {
+    "dealKey": "CRM-SIM-01",
+    "sku": "DEMO-PART-A",
+    "quantity": 2,
+    "orderNumber": "SIM-SO-CRM-SIM-01",
+    "orderCountAfterReplay": 1
+  },
+  "productEvidence": {
+    "Jnbox": {
+      "approval": "人工确认任务",
+      "source": "https://github.com/liangyouyiji-dev/jnbox-skills/blob/01dbfc7758667eec862f7a85967449c97484fb40/examples/crm-erp-recovery-evidence.json"
+    },
+    "n8n": {
+      "version": "2.50.7",
+      "approval": "Wait 节点本机 Webhook",
+      "independentFreshDatabaseRuns": 2,
+      "cases": {
+        "missing_source_stops": true,
+        "approval_preview_has_deal_sku_quantity": true,
+        "pending_zero_orders": true,
+        "approved_order_readback": true,
+        "crm_same_row_writeback": true,
+        "replay_preserves_crm_and_erp_rows": true,
+        "declined_preserves_crm_and_erp_rows": true,
+        "partial_success_repairs_only_crm": true,
+        "conflicting_crm_order_preserved": true,
+        "crm_link_blocks_new_order": true
+      }
+    }
+  }
+}
