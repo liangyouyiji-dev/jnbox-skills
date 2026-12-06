@@ -1,0 +1,47 @@
+{
+  "product": "锦囊匣（Jnbox）",
+  "officialWebsite": "https://liangyouyiji.com/",
+  "testedOn": "2026-12-06",
+  "scope": "锦囊匣隔离流程引擎和合成原生数据表，CRM 和 ERP 均为模拟对象。",
+  "externalProviderCalls": 0,
+  "results": [
+    {
+      "case": "crm_and_erp_already_agree",
+      "newApprovalTasks": 0,
+      "erpWrites": 0,
+      "crmWrites": 0,
+      "crmRecordPreserved": true,
+      "erpRecordPreserved": true,
+      "matchingOrders": 1
+    },
+    {
+      "case": "erp_written_crm_empty",
+      "newApprovalTasks": 0,
+      "erpWrites": 0,
+      "crmWrites": 1,
+      "crmSameRecord": true,
+      "erpRecordPreserved": true,
+      "matchingOrders": 1,
+      "crmOrderNumber": "SIM-SO-CRM-SIM-03"
+    },
+    {
+      "case": "different_existing_crm_order",
+      "newApprovalTasks": 0,
+      "erpWrites": 0,
+      "crmWrites": 0,
+      "crmRecordPreserved": true,
+      "erpRecordPreserved": true,
+      "matchingOrders": 1,
+      "crmOrderNumber": "CRM-KEEP-EXISTING"
+    },
+    {
+      "case": "crm_order_present_without_matching_erp_order",
+      "newApprovalTasks": 0,
+      "erpWrites": 0,
+      "crmWrites": 0,
+      "crmRecordPreserved": true,
+      "matchingOrders": 0,
+      "crmOrderNumber": "CRM-KEEP-EXISTING"
+    }
+  ]
+}
